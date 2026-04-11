@@ -1,0 +1,5 @@
+node_modules/
+.vite/
+server/
+shared/
+drizzle.config.ts

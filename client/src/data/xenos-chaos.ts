@@ -23,7 +23,10 @@ export type ParentFaction =
   | 'dark_eldar'
   | 'tau'
   | 'necrons'
-  | 'tyranids';
+  | 'tyranids'
+  | 'votann'
+  | 'mechanicus'
+  | 'dark_mechanicum';
 
 export interface SubFaction {
   id: string;
@@ -2141,8 +2144,329 @@ export const tyranidHiveFleets: SubFaction[] = [
 ];
 
 // ============================================================
+// LEAGUES OF VOTANN
+// The Galactic Core: x ~0.48, y ~0.48
+// ============================================================
+
+export const votannLeagues: SubFaction[] = [
+  {
+    id: 'greater-thurian-league',
+    name: 'Greater Thurian League',
+    parentFaction: 'votann',
+    leader: 'Kâhl Ûthar the Destined',
+    baseLocation: 'The Galactic Core',
+    baseX: 0.48,
+    baseY: 0.47,
+    combatDoctrine: 'Combined arms warfare emphasizing heavy firepower, tactical flexibility, and the use of advanced technology. The Thurian League fields massive Hekaton Land Fortresses and sophisticated void craft.',
+    knownFor: 'The largest and most influential of all the Leagues. The Greater Thurian League serves as the diplomatic center of Kin civilization, hosting the thing-councils where Leagues negotiate and settle disputes. Their Votann Ancestor Core is among the most intact.',
+    personnel: [
+      { name: 'Kâhl Ûthar the Destined', role: 'High Kâhl', description: 'A legendary war leader whose tactical genius is guided by the Votann, favored by fate itself. He leads the Thurian kinbands with unwavering determination.' },
+      { name: 'Grimnyr Ymyr-Sage', role: 'Grimnyr (Living Ancestor)', description: 'An ancient Grimnyr whose connection to the Warp allows communion with the Votann at depths few others dare.' },
+    ],
+    battles: [
+      { name: 'Defense of the Core', date: 'Late M41', description: 'Repelled an Ork WAAAGH! that penetrated to the edge of the galactic core holds.' },
+      { name: 'The Ymyr Reclamation', date: 'M42', description: 'A massive campaign to retake hold-worlds lost to Tyranid incursion during the opening of the Great Rift.' },
+    ],
+    strengths: ['Superior technology', 'Heavily armored vehicles', 'Votann strategic guidance', 'Industrial output', 'Diplomatic influence among Kin'],
+    weaknesses: ['Slow to mobilize', 'Low population growth', 'Over-reliance on Votann calculations', 'Conservative decision-making'],
+    color: '#c98d3e',
+    description: 'The Greater Thurian League is the preeminent political body among the Kin, hosting the great thing-councils that govern inter-League relations. Their hold-worlds sit deep in the galactic core where gravitational anomalies and stellar radiation keep most outsiders at bay. The Thurians are master miners, void-farers, and warriors whose technology rivals or exceeds that of the Mechanicus — though they would never say as much, lest it draw unwanted attention. Their Votann Ancestor Core guides them with the accumulated wisdom of millennia.',
+  },
+  {
+    id: 'ymyr-conglomerate',
+    name: 'Ymyr Conglomerate',
+    parentFaction: 'votann',
+    leader: 'The Forge Councils',
+    baseLocation: 'The Ymyr Sub-sectors',
+    baseX: 0.44,
+    baseY: 0.46,
+    combatDoctrine: 'Overwhelming firepower from heavily fortified positions. The Ymyr favor Hekaton Land Fortresses and massed beam weaponry, grinding enemies to dust beneath relentless volleys.',
+    knownFor: 'The most technologically advanced of the Leagues, specializing in the construction of weapons and vehicles. The Ymyr Conglomerate produces the finest Kin equipment, including the devastating conversion beamers.',
+    personnel: [
+      { name: 'Forge-Master Kordal', role: 'Forge Council Leader', description: 'Master of the Ymyr war-forges, responsible for equipping hundreds of kinbands across multiple Leagues.' },
+    ],
+    battles: [
+      { name: 'The Forge War', date: 'M38', description: 'Defended the Ymyr foundries against a Necron dynasty seeking to reclaim technology the Kin had excavated from tomb worlds.' },
+    ],
+    strengths: ['Unmatched technological prowess', 'Superior weaponry production', 'Conversion beamer technology', 'Dense fortifications'],
+    weaknesses: ['Insular even by Kin standards', 'Trade-focused mentality can slow military response', 'Jealously guard technology'],
+    color: '#b87a2e',
+    description: 'The Ymyr Conglomerate is the industrial heart of Kin civilization, their forge-holds churning out the most advanced weaponry and vehicles the Leagues possess. Where other Leagues mine and fight, the Ymyr build and trade. Their conversion beamers are feared by every species that has encountered them, and their Hekaton Land Fortresses are virtually indestructible mobile bastions. The Conglomerate trades freely with other Leagues but guards its technological secrets ferociously.',
+  },
+  {
+    id: 'trans-hyperian-alliance',
+    name: 'Trans-Hyperian Alliance',
+    parentFaction: 'votann',
+    leader: 'Alliance High Command',
+    baseLocation: 'The Galactic Core Fringe',
+    baseX: 0.50,
+    baseY: 0.45,
+    combatDoctrine: 'Swift void-strikes and rapid deployment. The Trans-Hyperians excel at boarding actions and hit-and-run tactics using their advanced void craft.',
+    knownFor: 'The most outward-looking of the Leagues, the Trans-Hyperian Alliance maintains the most contact with the wider galaxy. They are the League most likely to trade with or fight alongside Imperial forces.',
+    personnel: [
+      { name: 'Void Admiral Hekri', role: 'Fleet Commander', description: 'Commands the largest Kin void fleet, ranging far beyond the galactic core in search of resources.' },
+    ],
+    battles: [
+      { name: 'The Hyperian Exodus', date: 'M36', description: 'Evacuated seventeen hold-worlds threatened by an expanding warp storm, relocating millions of Kin in a vast fleet operation.' },
+      { name: 'First Contact Wars', date: 'Late M41', description: 'Clashed with Imperium forces who encroached on Kin mining claims in the galactic fringe.' },
+    ],
+    strengths: ['Superior void warfare', 'Galactic exploration expertise', 'Diplomatic flexibility', 'Fast strike capability'],
+    weaknesses: ['Spread thin across vast territories', 'Less fortified holds', 'Sometimes make questionable deals with outsiders'],
+    color: '#d4a050',
+    description: 'The Trans-Hyperian Alliance is the explorer-League, sending kinbands and prospecting fleets far beyond the core into territories claimed by the Imperium, Orks, and worse. They maintain more contact with the galaxy at large than any other League, and their void-farers have mapped gravitational anomalies, warp currents, and mineral deposits across vast stretches of space. While other Leagues view outsiders with suspicion, the Trans-Hyperians see opportunity — and profit.',
+  },
+  {
+    id: 'kronos-hegemony',
+    name: 'Kronus Hegemony',
+    parentFaction: 'votann',
+    leader: 'Hegemonic Council',
+    baseLocation: 'Deep Galactic Core',
+    baseX: 0.46,
+    baseY: 0.49,
+    combatDoctrine: 'Relentless offensive warfare. The Kronus Hegemony fights with grim determination, viewing combat as a necessary transaction — the cost of survival in a hostile galaxy.',
+    knownFor: 'The most militant of the major Leagues, the Kronus Hegemony maintains the largest standing military force among the Kin. They pursue grudges with cold, calculated fury.',
+    personnel: [
+      { name: 'Kâhl Drekki Blackhand', role: 'War Kâhl', description: 'The foremost military leader of the Kronus Hegemony, known for his relentless prosecution of wars of reclamation.' },
+    ],
+    battles: [
+      { name: 'The Grudge of Ryza', date: 'M41', description: 'Launched a devastating strike against an Ork empire that had overrun Kin mining claims near Ryza.' },
+    ],
+    strengths: ['Massive military reserves', 'Fanatical determination', 'Experienced warriors', 'Grudge-driven morale'],
+    weaknesses: ['Aggression leads to costly wars', 'Slower economic growth', 'Rigid command structure'],
+    color: '#a07028',
+    description: 'The Kronus Hegemony is the iron fist of the Leagues of Votann. Where other Leagues prefer trade and diplomacy, the Kronus Hegemony answers every slight with overwhelming force. Their kinbands are the most battle-hardened among the Kin, and their Votann is said to calculate the precise cost of vengeance down to the last round of ammunition. The Hegemony keeps meticulous records of grudges — debts of blood that must be paid, no matter how many centuries it takes.',
+  },
+  {
+    id: 'urani-surtr-regulates',
+    name: 'Urani-Surtr Regulates',
+    parentFaction: 'votann',
+    leader: 'The Regulators',
+    baseLocation: 'Galactic Core Rim',
+    baseX: 0.52,
+    baseY: 0.50,
+    combatDoctrine: 'Methodical siege warfare and defensive operations. The Urani-Surtr specialize in holding territory against all comers.',
+    knownFor: 'Known for their fierce independence and their mastery of gravitational manipulation technology. Their Cthonian Beserks are among the most feared close-quarters fighters in the galaxy.',
+    personnel: [
+      { name: 'Regulator-Prime Azkan', role: 'Chief Regulator', description: 'Oversees the defense of Urani-Surtr territories with methodical precision, treating warfare as a regulatory problem to be solved.' },
+    ],
+    battles: [
+      { name: 'Siege of Hold-Surtr', date: 'M40', description: 'Defended their primary hold against a Drukhari raiding force for three years without yielding a single level.' },
+    ],
+    strengths: ['Gravitational manipulation tech', 'Unbreakable defensive positions', 'Cthonian Beserks elite units', 'Methodical planning'],
+    weaknesses: ['Extremely slow to act offensively', 'Bureaucratic decision chains', 'Limited fleet projection'],
+    color: '#b89040',
+    description: 'The Urani-Surtr Regulates govern their holds with the precision of accountants and the stubbornness of mountains. Every aspect of their society is regulated, measured, and optimized — from resource allocation to ammunition expenditure in battle. Their Cthonian Beserks, Kin who willingly submit to augmetic enhancement and controlled rage, are their most terrifying weapon: unstoppable close-quarters fighters who charge into the densest enemy formations.',
+  },
+];
+
+// ============================================================
 // COMBINED EXPORT — ALL SUB-FACTIONS
 // ============================================================
+
+// ============================================================
+// ADEPTUS MECHANICUS — FORGE WORLDS
+// ============================================================
+
+export const mechanicusForgeWorlds: SubFaction[] = [
+  {
+    id: 'mars',
+    name: 'Mars — Forge World Primus',
+    parentFaction: 'mechanicus',
+    leader: 'Fabricator-General',
+    baseLocation: 'Mars, Sol System',
+    baseX: 0.47,
+    baseY: 0.46,
+    combatDoctrine: 'As the first and greatest Forge World, Mars deploys the full breadth of Mechanicus military might — Titan Legions, Skitarii maniples, and Electro-Priests in overwhelming combined-arms assaults.',
+    knownFor: 'Birthplace of the Cult Mechanicus and seat of the Fabricator-General. Holds the largest repositories of Standard Template Constructs in the Imperium.',
+    personnel: [
+      { name: 'Belisarius Cawl', role: 'Archmagos Dominus', description: 'Ten-thousand-year-old genius responsible for the Primaris Space Marines and the Cawl Inferior.' },
+      { name: 'Fabricator-General', role: 'Head of the Adeptus Mechanicus', description: 'Supreme leader of the Mechanicus and permanent member of the High Lords of Terra.' },
+    ],
+    battles: [
+      { name: 'Schism of Mars', date: '005.M31', description: 'Civil war between loyalist and traitor Mechanicum forces during the Horus Heresy. Kelbor-Hal turned Mars to Horus, devastating the Forge World.' },
+      { name: 'Defence of Mars', date: 'M42', description: 'Repelled daemonic incursions during the Great Rift\'s opening, with Belisarius Cawl activating ancient defensive protocols.' },
+    ],
+    strengths: ['Greatest concentration of Titans in the Imperium', 'Unmatched STC archives', 'Political power as High Lords member', 'Belisarius Cawl\'s innovations'],
+    weaknesses: ['Internal political factions constantly scheme', 'Dogmatic adherence to ritual slows adaptation', 'Reliance on ancient technology not fully understood'],
+    color: '#c74420',
+    description: 'Mars is the Red Planet, the first and most powerful Forge World in the Imperium. It is the seat of the Fabricator-General and the spiritual heart of the Cult Mechanicus. Beneath its rust-red surface lie continent-spanning manufactoria, data-vaults containing irreplaceable STC fragments, and the sacred precincts of the Omnissiah. During the Horus Heresy, Mars was torn apart by civil war as Kelbor-Hal sided with Horus, and the scars of that schism remain to this day.',
+  },
+  {
+    id: 'metalica',
+    name: 'Metalica',
+    parentFaction: 'mechanicus',
+    leader: 'Fabricator Locum',
+    baseLocation: 'Metalica, Ultima Segmentum',
+    baseX: 0.62,
+    baseY: 0.38,
+    combatDoctrine: 'Renowned for aggressive, forward-deploying Skitarii legions and sonic weaponry. Metalica\'s forces advance in relentless waves, preceded by deafening sonic bombardment.',
+    knownFor: 'One of the most militarily aggressive Forge Worlds. Their blank white livery and use of sonic weapons make them distinctive on any battlefield.',
+    personnel: [
+      { name: 'Fabricator Locum Hessk-11', role: 'Forge Master', description: 'Oversees Metalica\'s vast military output and crusade contributions.' },
+    ],
+    battles: [
+      { name: 'War of Confessors', date: 'M36', description: 'Metalica\'s Skitarii fought alongside the Ecclesiarchy during the Age of Apostasy, deploying sonic weapons that shattered enemy morale.' },
+    ],
+    strengths: ['Vast Skitarii legions', 'Sonic weaponry specialization', 'Aggressive military doctrine', 'High industrial output'],
+    weaknesses: ['Overextension due to aggressive posture', 'Less politically influential than Mars', 'Limited Titan complement'],
+    color: '#c7c7c7',
+    description: 'Metalica is one of the most militant Forge Worlds in the Imperium. Its legions of white-clad Skitarii are feared across the galaxy for their relentless advance and devastating sonic weaponry. The Forge World\'s vast manufactoria produce weapons and war materiel at a prodigious rate, fueling crusades across multiple segmentums.',
+  },
+  {
+    id: 'ryza',
+    name: 'Ryza',
+    parentFaction: 'mechanicus',
+    leader: 'Fabricator Locum',
+    baseLocation: 'Ryza, Ultima Segmentum',
+    baseX: 0.58,
+    baseY: 0.52,
+    combatDoctrine: 'Plasma weapon specialists. Ryza\'s forces field more plasma weaponry per capita than any other Forge World, from infantry plasma calivers to plasma-armed Kastelan Robots.',
+    knownFor: 'Second only to Mars in plasma technology expertise. Their orange-clad Skitarii wield devastating plasma weaponry with unmatched skill.',
+    personnel: [
+      { name: 'Magos Plasma-Dominus Xanthia', role: 'Chief Plasma Researcher', description: 'Leads Ryza\'s plasma containment field innovations.' },
+    ],
+    battles: [
+      { name: 'Siege of Ryza', date: 'M42', description: 'Ryza was besieged by massive Ork WAAAGH! forces. The Forge World\'s plasma weaponry turned the tide, vaporizing entire Ork formations.' },
+    ],
+    strengths: ['Unmatched plasma technology', 'High-energy weapons output', 'Experienced in sustained defensive warfare'],
+    weaknesses: ['Plasma weapon instability risks', 'Constant Ork raids deplete resources', 'Narrow technological focus'],
+    color: '#e87030',
+    description: 'Ryza is the Imperium\'s foremost center of plasma technology, second only to Mars itself. The Forge World\'s Tech-Priests have devoted millennia to perfecting plasma containment and focusing, producing weapons of extraordinary destructive power. Under near-constant threat from Ork invasions, Ryza\'s Skitarii have become hardened veterans who wield their distinctive plasma weaponry with deadly precision.',
+  },
+  {
+    id: 'graia',
+    name: 'Graia',
+    parentFaction: 'mechanicus',
+    leader: 'Fabricator Locum',
+    baseLocation: 'Graia, Segmentum Tempestus',
+    baseX: 0.40,
+    baseY: 0.60,
+    combatDoctrine: 'Fanatical devotion to the Omnissiah drives Graia\'s warriors to fight with unwavering determination. Their Skitarii are known for refusing to retreat under any circumstances.',
+    knownFor: 'Extreme dogmatism even by Mechanicus standards. Graia\'s Tech-Priests are among the most religiously devoted to the Machine God.',
+    personnel: [
+      { name: 'Magos Dogmaticus Verilund', role: 'Chief Doctrinaire', description: 'Enforces the strictest interpretation of the Cult Mechanicus across Graia\'s forge-fanes.' },
+    ],
+    battles: [
+      { name: 'Battle for Graia', date: 'M41', description: 'Graia was invaded by Orks, and the fanatical Skitarii defenders held every shrine and forge-fane with suicidal determination until relief arrived.' },
+    ],
+    strengths: ['Unbreakable morale', 'Fanatical devotion', 'Strong defensive fortifications'],
+    weaknesses: ['Inflexible tactical doctrine', 'Extreme dogmatism limits innovation', 'High casualty rates from refusal to retreat'],
+    color: '#886644',
+    description: 'Graia is a Forge World renowned for the fanatical devotion of its Tech-Priests and Skitarii to the Cult Mechanicus. Their religious fervor surpasses even Mars, and their warriors are known for fighting to the last with absolute conviction in the Omnissiah\'s protection. This makes them terrifying defensive fighters but sometimes costly on the offensive.',
+  },
+  {
+    id: 'stygies_viii',
+    name: 'Stygies VIII',
+    parentFaction: 'mechanicus',
+    leader: 'Fabricator Locum',
+    baseLocation: 'Stygies VIII, Segmentum Obscurus',
+    baseX: 0.35,
+    baseY: 0.32,
+    combatDoctrine: 'Infiltration and information warfare. Stygies VIII employs stealth technology, xenos-derived innovations, and covert operations that would horrify more orthodox Forge Worlds.',
+    knownFor: 'Secretly studies and reverse-engineers xenos technology despite the Mechanicus prohibition. Known as the "Xenarite" Forge World.',
+    personnel: [
+      { name: 'Magos Xenobiologis Dhar-Cyvek', role: 'Chief Xenarite', description: 'Leads forbidden research into xenos technology integration, operating in Stygies VIII\'s hidden laboratories.' },
+    ],
+    battles: [
+      { name: 'Xenarite Purge', date: 'M37', description: 'Survived a near-purge by the Inquisition when their xenos technology research was partially exposed. Managed to hide the true extent of their heretical studies.' },
+    ],
+    strengths: ['Advanced stealth technology', 'Xenos tech reverse-engineering', 'Covert operations expertise', 'Adaptive innovation'],
+    weaknesses: ['Heretical practices risk Inquisitorial purge', 'Secretive nature limits alliances', 'Xenos contamination risks'],
+    color: '#445566',
+    description: 'Stygies VIII is the most controversial Forge World in the Imperium, secretly practicing the forbidden art of xenos technology study. Their Tech-Priests, known as Xenarites, reverse-engineer alien devices to create uniquely advanced weapons and stealth systems. This heresy is hidden behind a facade of orthodoxy, but the Inquisition has long harboured suspicions about Stygies VIII\'s true activities.',
+  },
+  {
+    id: 'lucius',
+    name: 'Lucius',
+    parentFaction: 'mechanicus',
+    leader: 'Fabricator Locum',
+    baseLocation: 'Lucius, Segmentum Solar',
+    baseX: 0.44,
+    baseY: 0.42,
+    combatDoctrine: 'Lucius is a hollow world — its forges are built within the planet\'s interior. Their forces specialize in subterranean and close-quarters warfare, and their manufacturing is largely self-contained.',
+    knownFor: 'A hollow Forge World with forges built inside the planet itself. Lucius produces some of the Imperium\'s finest augmetic limbs and bionic enhancements.',
+    personnel: [
+      { name: 'Fabricator Locum Myros-Eta', role: 'Forge Master', description: 'Manages the labyrinthine interior forges of Lucius with meticulous efficiency.' },
+    ],
+    battles: [
+      { name: 'Defence of the Interior', date: 'M41', description: 'Repelled a Dark Eldar raiding force that attempted to infiltrate Lucius through forgotten access tunnels, fighting a brutal subterranean battle.' },
+    ],
+    strengths: ['Self-contained manufacturing', 'Naturally fortified hollow world', 'Expert augmetics production', 'Subterranean warfare expertise'],
+    weaknesses: ['Limited surface presence', 'Vulnerable to planet-scale weapons', 'Claustrophobic environments limit vehicle deployment'],
+    color: '#997744',
+    description: 'Lucius is unique among Forge Worlds — it is a hollow planet, its entire surface a barren shell while continent-spanning manufactoria operate within its cavernous interior. The world\'s Tech-Priests have turned this geological quirk into an advantage, building forge-fanes of staggering scale protected by thousands of kilometers of rock. Lucius is renowned for producing the finest augmetic replacements and bionic enhancements in the Imperium.',
+  },
+];
+
+// ============================================================
+// DARK MECHANICUM — HELL-FORGES
+// ============================================================
+
+export const darkMechanicumForges: SubFaction[] = [
+  {
+    id: 'xana_ii',
+    name: 'Xana II — Hell-Forge Primus',
+    parentFaction: 'dark_mechanicum',
+    leader: 'Arch-Heretek Council',
+    baseLocation: 'Xana II, Eye of Terror',
+    baseX: 0.30,
+    baseY: 0.34,
+    combatDoctrine: 'Daemon-engine production and warp-infused technology. Xana II\'s forces field vast numbers of daemon engines, possessed vehicles, and warp-corrupted automata.',
+    knownFor: 'The greatest Hell-Forge in the Eye of Terror. Produces daemon engines, corrupted Titans, and forbidden weapons for the Chaos Legions.',
+    personnel: [
+      { name: 'Arch-Heretek Draykavac', role: 'Forge Lord', description: 'One of the original traitor Magos who turned to Horus during the Heresy. Now a twisted amalgamation of flesh, machine, and warp energy.' },
+    ],
+    battles: [
+      { name: 'The Binding of Xana', date: '007.M31', description: 'Xana II was brought into Horus\'s rebellion through a combination of bribery and daemonic coercion, its forges turned to producing weapons for the traitor legions.' },
+    ],
+    strengths: ['Daemon engine mass production', 'Warp-infused technology', 'No ethical constraints on innovation', 'Vast corrupted manufactoria'],
+    weaknesses: ['Warp corruption makes technology unpredictable', 'Internal power struggles', 'Dependence on warp energy sources'],
+    color: '#8b2252',
+    description: 'Xana II is the most infamous Hell-Forge in the Eye of Terror, a nightmare mirror of Mars where the Dark Mechanicum practices forbidden techno-sorcery without restraint. Its continent-spanning forges churn out daemon engines, warp-corrupted automata, and weapons that blend technology with bound daemonic entities. The Forge World turned traitor during the Horus Heresy and has spent ten millennia perfecting the art of melding machine and daemon.',
+  },
+  {
+    id: 'sarum',
+    name: 'Sarum',
+    parentFaction: 'dark_mechanicum',
+    leader: 'Magos Reductor Cabal',
+    baseLocation: 'Sarum, Warp Rift',
+    baseX: 0.28,
+    baseY: 0.42,
+    combatDoctrine: 'Siege warfare using corrupted ordinatus engines and warp-powered siege weapons. Sarum specializes in the destruction of fortified positions using overwhelming, reality-warping firepower.',
+    knownFor: 'Former Forge World of the Word Bearers\' home system. Specializes in corrupted siege engines and Ordinatus-class war machines.',
+    personnel: [
+      { name: 'Magos Reductor Inar Satarael', role: 'Master of Ordnance', description: 'Commands the hell-forges of Sarum, producing daemonically-enhanced siege weaponry for the Long War.' },
+    ],
+    battles: [
+      { name: 'Fall of Sarum', date: '005.M31', description: 'The Word Bearers corrupted Sarum\'s Mechanicum contingent, turning the Forge World into a bastion of dark industry during the Heresy.' },
+    ],
+    strengths: ['Corrupted Ordinatus engines', 'Siege warfare expertise', 'Word Bearers alliance', 'Warp-enhanced ordnance'],
+    weaknesses: ['Limited production versatility', 'Dependent on Word Bearers patronage', 'Siege focus limits mobility'],
+    color: '#6b1040',
+    description: 'Sarum was once a loyalist Forge World in the Colchis system before the Word Bearers turned it to Chaos. Now it is a Hell-Forge dedicated to the production of siege weapons of terrifying power. Its Magos Reductors blend daemonic possession with macro-ordnance technology, creating world-breaking weapons that can crack fortress walls across dimensions.',
+  },
+  {
+    id: 'cyclothrathe',
+    name: 'Cyclothrathe',
+    parentFaction: 'dark_mechanicum',
+    leader: 'Council of Hereteks',
+    baseLocation: 'Cyclothrathe, Eye of Terror',
+    baseX: 0.26,
+    baseY: 0.30,
+    combatDoctrine: 'Warp-spawned energy weapons and experimental techno-sorcery. Cyclothrathe\'s forces use prototype weapons that blur the line between technology and sorcery.',
+    knownFor: 'Notorious for developing the most experimental and unstable warp-technology weapons. Their creations are feared even by other Dark Mechanicum forges.',
+    personnel: [
+      { name: 'Arch-Heretek Umbraxa', role: 'Chief Experimenter', description: 'Leads Cyclothrathe\'s research into warp-technology fusion, producing weapons that defy the laws of physics.' },
+    ],
+    battles: [
+      { name: 'The Reality Tear Incident', date: 'M38', description: 'A weapons test on Cyclothrathe tore a permanent hole in reality, creating a minor warp rift that the Dark Mechanicum now uses as an energy source.' },
+    ],
+    strengths: ['Cutting-edge warp-tech weapons', 'Reality-manipulating technology', 'No restraints on experimentation'],
+    weaknesses: ['Extreme instability of creations', 'High casualty rates from experiments', 'Other factions distrust their volatile technology'],
+    color: '#5a1850',
+    description: 'Cyclothrathe is the most experimental and dangerous of the Dark Mechanicum\'s Hell-Forges. Its Hereteks push the boundaries of warp-technology fusion further than any other forge, creating weapons that manipulate reality itself. The cost of this innovation is catastrophic — entire forge-fanes are regularly consumed by warp breaches caused by failed experiments. Yet the weapons that survive testing are among the most devastating in the galaxy.',
+  },
+];
 
 export const allSubFactions: SubFaction[] = [
   ...chaosWarbands,
@@ -2152,6 +2476,9 @@ export const allSubFactions: SubFaction[] = [
   ...tauSepts,
   ...necronDynasties,
   ...tyranidHiveFleets,
+  ...votannLeagues,
+  ...mechanicusForgeWorlds,
+  ...darkMechanicumForges,
 ];
 
 export default allSubFactions;

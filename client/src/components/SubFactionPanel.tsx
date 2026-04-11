@@ -65,6 +65,9 @@ const factionGroups: { id: string; name: string; color: string }[] = [
   { id: "tau", name: "T'au Empire", color: "#4fc1e0" },
   { id: "necrons", name: "Necrons", color: "#4a9e5c" },
   { id: "tyranids", name: "Tyranids", color: "#9b30ff" },
+  { id: "votann", name: "Leagues of Votann", color: "#c98d3e" },
+  { id: "mechanicus", name: "Adeptus Mechanicus", color: "#c74420" },
+  { id: "dark_mechanicum", name: "Dark Mechanicum", color: "#8b2252" },
 ];
 
 function PersonnelSection({ personnel }: { personnel: Personnel[] }) {

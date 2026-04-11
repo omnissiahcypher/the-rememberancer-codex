@@ -123,6 +123,30 @@ export const factions: Faction[] = [
     emblemPath: "M12 2L16 8L14 14L18 20H6L10 14L8 8Z", // Barbed shape
     description: "The Dark Eldar of Commorragh, raiders and slavers"
   },
+  {
+    id: "mechanicus",
+    name: "Adeptus Mechanicus",
+    color: "#c74420",
+    secondaryColor: "#8a2e10",
+    emblemPath: "M12 2L16 6L20 8L18 12L20 16L16 18L12 22L8 18L4 16L6 12L4 8L8 6Z", // Cog Mechanicum
+    description: "The Priesthood of Mars, keepers of the Omnissiah's sacred technology"
+  },
+  {
+    id: "dark_mechanicum",
+    name: "Dark Mechanicum",
+    color: "#8b2252",
+    secondaryColor: "#5a1035",
+    emblemPath: "M12 2L16 6L20 8L18 12L20 16L16 18L12 22L8 18L4 16L6 12L4 8L8 6Z", // Corrupted Cog
+    description: "The traitor forge worlds, fusing daemonology with forbidden technology"
+  },
+  {
+    id: "votann",
+    name: "Leagues of Votann",
+    color: "#c98d3e",
+    secondaryColor: "#8a6020",
+    emblemPath: "M12 3L18 7V13L12 21L6 13V7Z M9 9H15V13H9Z", // Cog/rune shape
+    description: "The Kin — ancient abhuman clones guided by their Ancestor Cores, the Votann"
+  },
 ];
 
 // Major planets across the galaxy
@@ -195,6 +219,14 @@ export const planets: Planet[] = [
   { id: "nostramo", name: "Nostramo", x: 0.35, y: 0.42, segmentum: "Obscurus", size: 0.9, color: "#1a1a2e", description: "Sunless homeworld of the Night Lords, destroyed", type: "other" },
   { id: "octarius", name: "Octarius", x: 0.65, y: 0.60, segmentum: "Tempestus", size: 1.0, color: "#556b2f", description: "Site of the great Ork-Tyranid war", type: "death" },
   { id: "badab", name: "Badab", x: 0.62, y: 0.50, segmentum: "Ultima", size: 0.9, color: "#708090", description: "Site of the Badab War, a Space Marine civil war", type: "other" },
+  // ADEPTUS MECHANICUS / DARK MECHANICUM
+  { id: "metalica", name: "Metalica", x: 0.55, y: 0.40, segmentum: "Ultima", size: 0.9, color: "#c74420", description: "Major forge world known for its Titan Legions and relentless war machines", type: "forge" },
+  { id: "ryza", name: "Ryza", x: 0.60, y: 0.55, segmentum: "Ultima", size: 1.0, color: "#c74420", description: "Forge world renowned for plasma technology, besieged by Orks", type: "forge" },
+  { id: "stygies_viii", name: "Stygies VIII", x: 0.38, y: 0.38, segmentum: "Obscurus", size: 0.8, color: "#c74420", description: "Secretive forge world accused of xenos tech-heresy", type: "forge" },
+  { id: "xana_ii", name: "Xana II", x: 0.36, y: 0.34, segmentum: "Obscurus", size: 0.8, color: "#8b2252", description: "Dark Mechanicum forge world deep in the Eye of Terror", type: "forge" },
+  // LEAGUES OF VOTANN
+  { id: "core_kindred", name: "The Galactic Core", x: 0.48, y: 0.48, segmentum: "Solar", size: 1.2, color: "#c98d3e", description: "The Galactic Core, ancestral hold-worlds of the Kin and their Votann Ancestor Cores", type: "other" },
+  { id: "ymyr_conglomerate", name: "Ymyr Conglomerate", x: 0.44, y: 0.46, segmentum: "Solar", size: 0.9, color: "#b87a2e", description: "Territory of the Greater Thurian League and Ymyr Conglomerate", type: "other" },
 ];
 
 // Faction presence across eras
@@ -294,6 +326,21 @@ export const factionPresences: FactionPresence[] = [
 
   // DRUKHARI
   { factionId: "dark_eldar", planetId: "octarius", startEra: 7, endEra: -1, strength: "minor" },
+
+  // ADEPTUS MECHANICUS
+  { factionId: "mechanicus", planetId: "mars", startEra: 1, endEra: -1, strength: "major" },
+  { factionId: "mechanicus", planetId: "agripinaa", startEra: 4, endEra: -1, strength: "major" },
+  { factionId: "mechanicus", planetId: "metalica", startEra: 4, endEra: -1, strength: "major" },
+  { factionId: "mechanicus", planetId: "ryza", startEra: 4, endEra: -1, strength: "major" },
+  { factionId: "mechanicus", planetId: "stygies_viii", startEra: 4, endEra: -1, strength: "major" },
+
+  // DARK MECHANICUM (formed during the Heresy, fled to the Eye of Terror)
+  { factionId: "dark_mechanicum", planetId: "mars", startEra: 5, endEra: 5, strength: "contested" },
+  { factionId: "dark_mechanicum", planetId: "xana_ii", startEra: 5, endEra: -1, strength: "major" },
+
+  // LEAGUES OF VOTANN (have existed since before the Age of the Imperium, revealed in Era Indomitus)
+  { factionId: "votann", planetId: "core_kindred", startEra: 2, endEra: -1, strength: "major" },
+  { factionId: "votann", planetId: "ymyr_conglomerate", startEra: 2, endEra: -1, strength: "major" },
 ];
 
 // Segmentum boundary data for rendering the green boundary lines

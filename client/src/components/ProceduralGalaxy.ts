@@ -1,5 +1,6 @@
 // Procedural Milky Way galaxy renderer for WH40K
-// Draws spiral arms, nebulae, dust lanes, star clusters - no background image needed
+// Draws spiral arms, nebulae, dust lanes, star clusters
+// Now with perspective tilt to match canonical WH40K galaxy map angle
 
 // Simple seeded random for reproducible results
 function seededRandom(seed: number): () => number {
@@ -10,13 +11,12 @@ function seededRandom(seed: number): () => number {
   };
 }
 
-// Pre-generate star data once
 interface Star {
-  x: number; // 0-1 normalized
+  x: number; // 0-1 normalized (flat galactic plane)
   y: number;
   brightness: number;
   size: number;
-  hue: number; // color temperature
+  hue: number;
   arm: number; // which spiral arm (-1 for background)
 }
 
@@ -34,8 +34,6 @@ interface NebulaPatch {
 
 let cachedStars: Star[] | null = null;
 let cachedNebulae: NebulaPatch[] | null = null;
-let cachedGalaxyCanvas: OffscreenCanvas | null = null;
-let cachedSize = { w: 0, h: 0 };
 
 function generateStars(): Star[] {
   if (cachedStars) return cachedStars;
@@ -43,12 +41,11 @@ function generateStars(): Star[] {
   const rng = seededRandom(40000);
   const stars: Star[] = [];
   
-  // Galaxy parameters
   const centerX = 0.50;
-  const centerY = 0.48;
+  const centerY = 0.50;
   const numArms = 4;
-  const armSpread = 0.06; // how wide each arm is
-  const armWindFactor = 2.8; // how tightly wound
+  const armSpread = 0.06;
+  const armWindFactor = 2.8;
   
   // Background stars (scattered everywhere)
   for (let i = 0; i < 3000; i++) {
@@ -68,21 +65,19 @@ function generateStars(): Star[] {
     const numStarsInArm = 2500;
     
     for (let i = 0; i < numStarsInArm; i++) {
-      const t = rng(); // 0-1 along the arm
-      const dist = 0.03 + t * 0.42; // distance from center
+      const t = rng();
+      const dist = 0.03 + t * 0.42;
       const angle = armAngleOffset + t * armWindFactor * Math.PI;
       
-      // Spread perpendicular to arm
-      const spread = armSpread * (0.5 + t * 1.5); // wider at outer edge
+      const spread = armSpread * (0.5 + t * 1.5);
       const perpOffset = (rng() - 0.5) * spread * 2;
       const alongOffset = (rng() - 0.5) * 0.02;
       
       const x = centerX + Math.cos(angle + alongOffset) * (dist + perpOffset);
-      const y = centerY + Math.sin(angle + alongOffset) * (dist + perpOffset) * 0.55; // galaxy is tilted/elliptical
+      const y = centerY + Math.sin(angle + alongOffset) * (dist + perpOffset);
       
       if (x < -0.05 || x > 1.05 || y < -0.05 || y > 1.05) continue;
       
-      // Stars near center are brighter
       const centralBrightness = Math.max(0, 1 - dist * 2);
       const brightness = 0.2 + rng() * 0.6 + centralBrightness * 0.3;
       
@@ -100,16 +95,16 @@ function generateStars(): Star[] {
   // Dense core stars
   for (let i = 0; i < 4000; i++) {
     const angle = rng() * Math.PI * 2;
-    const dist = rng() * rng() * 0.12; // clustered toward center
+    const dist = rng() * rng() * 0.12;
     const x = centerX + Math.cos(angle) * dist;
-    const y = centerY + Math.sin(angle) * dist * 0.55;
+    const y = centerY + Math.sin(angle) * dist;
     
     stars.push({
       x,
       y,
       brightness: 0.5 + rng() * 0.5,
       size: 0.3 + rng() * 0.6,
-      hue: 40 + rng() * 20, // warm golden core
+      hue: 40 + rng() * 20,
       arm: -1,
     });
   }
@@ -125,7 +120,7 @@ function generateNebulae(): NebulaPatch[] {
   const nebulae: NebulaPatch[] = [];
   
   const centerX = 0.50;
-  const centerY = 0.48;
+  const centerY = 0.50;
   
   // Diffuse glow along spiral arms
   for (let arm = 0; arm < 4; arm++) {
@@ -136,23 +131,22 @@ function generateNebulae(): NebulaPatch[] {
       const angle = armAngleOffset + t * 2.8 * Math.PI;
       
       const x = centerX + Math.cos(angle) * dist;
-      const y = centerY + Math.sin(angle) * dist * 0.55;
+      const y = centerY + Math.sin(angle) * dist;
       
-      // Alternate colors: warm orange/gold in arms, occasional blue/purple
       const colorChoice = rng();
       let r: number, g: number, b: number;
       if (colorChoice < 0.5) {
-        r = 180 + rng() * 60; g = 120 + rng() * 40; b = 40 + rng() * 30; // warm gold/orange
+        r = 180 + rng() * 60; g = 120 + rng() * 40; b = 40 + rng() * 30;
       } else if (colorChoice < 0.75) {
-        r = 80 + rng() * 40; g = 60 + rng() * 40; b = 150 + rng() * 80; // blue/purple
+        r = 80 + rng() * 40; g = 60 + rng() * 40; b = 150 + rng() * 80;
       } else {
-        r = 150 + rng() * 60; g = 50 + rng() * 30; b = 60 + rng() * 40; // reddish
+        r = 150 + rng() * 60; g = 50 + rng() * 30; b = 60 + rng() * 40;
       }
       
       nebulae.push({
         x, y,
         radiusX: 0.04 + rng() * 0.06,
-        radiusY: 0.02 + rng() * 0.04,
+        radiusY: 0.04 + rng() * 0.06, // now circular since perspective handles the squash
         rotation: rng() * Math.PI,
         r, g, b,
         opacity: 0.03 + rng() * 0.06,
@@ -163,14 +157,14 @@ function generateNebulae(): NebulaPatch[] {
   // Central bright core nebula
   nebulae.push({
     x: centerX, y: centerY,
-    radiusX: 0.10, radiusY: 0.06,
+    radiusX: 0.10, radiusY: 0.10,
     rotation: 0.2,
     r: 255, g: 230, b: 180,
     opacity: 0.12,
   });
   nebulae.push({
     x: centerX, y: centerY,
-    radiusX: 0.06, radiusY: 0.035,
+    radiusX: 0.06, radiusY: 0.06,
     rotation: 0.2,
     r: 255, g: 245, b: 220,
     opacity: 0.15,
@@ -178,14 +172,14 @@ function generateNebulae(): NebulaPatch[] {
   
   // Eye of Terror region (warp glow)
   nebulae.push({
-    x: 0.38, y: 0.32,
+    x: 0.38, y: 0.38,
     radiusX: 0.04, radiusY: 0.04,
     rotation: 0,
     r: 180, g: 40, b: 180,
     opacity: 0.08,
   });
   nebulae.push({
-    x: 0.38, y: 0.32,
+    x: 0.38, y: 0.38,
     radiusX: 0.025, radiusY: 0.025,
     rotation: 0,
     r: 220, g: 60, b: 220,
@@ -194,7 +188,7 @@ function generateNebulae(): NebulaPatch[] {
   
   // Maelstrom
   nebulae.push({
-    x: 0.55, y: 0.45,
+    x: 0.55, y: 0.50,
     radiusX: 0.02, radiusY: 0.02,
     rotation: 0,
     r: 120, g: 60, b: 180,
@@ -203,6 +197,43 @@ function generateNebulae(): NebulaPatch[] {
   
   cachedNebulae = nebulae;
   return nebulae;
+}
+
+// Apply perspective tilt: transforms flat galactic-plane coords into tilted screen coords
+// This creates the ~25-30 degree viewing angle matching the canonical WH40K galaxy map
+export function applyPerspective(
+  flatX: number, // 0-1 flat galactic x
+  flatY: number, // 0-1 flat galactic y
+  width: number,
+  height: number,
+  camX: number,
+  camY: number,
+  zoom: number
+): { x: number; y: number } {
+  // Galaxy center in flat space
+  const cx = 0.50;
+  const cy = 0.50;
+  
+  // Offset from center
+  const dx = flatX - cx;
+  const dy = flatY - cy;
+  
+  // Tilt parameters matching the reference image angle
+  const tiltAngle = 0.48; // ~27 degrees, matching the reference photo
+  const cosT = Math.cos(tiltAngle);
+  
+  // Apply perspective: compress y-axis and shift based on position
+  // This creates the tilted disc effect
+  const perspX = cx + dx;
+  const perspY = cy + dy * cosT; // Compress vertically
+  
+  // Convert to screen space with camera
+  const px = perspX * width;
+  const py = perspY * height;
+  const sx = (px - camX - width / 2) * zoom + width / 2;
+  const sy = (py - camY - height / 2) * zoom + height / 2;
+  
+  return { x: sx, y: sy };
 }
 
 export function renderProceduralGalaxy(
@@ -217,22 +248,17 @@ export function renderProceduralGalaxy(
   const stars = generateStars();
   const nebulae = generateNebulae();
   
-  // Transform helper: world (0-1) to screen
+  // Transform with perspective
   const toScreen = (wx: number, wy: number) => {
-    const px = wx * width;
-    const py = wy * height;
-    const sx = (px - camX - width / 2) * zoom + width / 2;
-    const sy = (py - camY - height / 2) * zoom + height / 2;
-    return { x: sx, y: sy };
+    return applyPerspective(wx, wy, width, height, camX, camY, zoom);
   };
   
   // Draw nebulae (diffuse glow patches)
   nebulae.forEach(neb => {
     const pos = toScreen(neb.x, neb.y);
     const rx = neb.radiusX * width * zoom;
-    const ry = neb.radiusY * height * zoom;
+    const ry = neb.radiusY * height * zoom * Math.cos(0.48); // perspective squash
     
-    // Skip if off screen
     if (pos.x + rx < -50 || pos.x - rx > width + 50 || pos.y + ry < -50 || pos.y - ry > height + 50) return;
     
     ctx.save();
@@ -252,39 +278,32 @@ export function renderProceduralGalaxy(
   });
   
   // Draw stars
-  const minVisible = 0.3 / zoom; // cull tiny stars when zoomed out
+  const minVisible = 0.3 / zoom;
   
   stars.forEach(star => {
     if (star.size < minVisible && star.arm === -1) return;
     
     const pos = toScreen(star.x, star.y);
     
-    // Frustum cull
     if (pos.x < -5 || pos.x > width + 5 || pos.y < -5 || pos.y > height + 5) return;
     
     const screenSize = Math.max(0.3, star.size * zoom * 0.7);
     
-    // Subtle twinkle for background stars
     let brightness = star.brightness;
     if (star.arm === -1) {
       brightness *= 0.7 + Math.sin(time * 0.015 + star.x * 100 + star.y * 73) * 0.3;
     }
     
-    // Color based on hue (temperature)
     let r: number, g: number, b: number;
     if (star.hue < 60) {
-      // Warm yellow/white
       r = 255; g = 230 + star.hue * 0.4; b = 180 + star.hue;
     } else if (star.hue < 120) {
-      // White/blue-white
       r = 220; g = 230; b = 255;
     } else {
-      // Blue
       r = 160 + (star.hue - 120) * 0.5; g = 180 + (star.hue - 120) * 0.3; b = 255;
     }
     
     if (screenSize > 1.2) {
-      // Larger stars get a glow
       const glowGrad = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, screenSize * 2.5);
       glowGrad.addColorStop(0, `rgba(${r},${g},${b},${brightness * 0.6})`);
       glowGrad.addColorStop(0.3, `rgba(${r},${g},${b},${brightness * 0.2})`);
@@ -295,27 +314,26 @@ export function renderProceduralGalaxy(
       ctx.fill();
     }
     
-    // Star dot
     ctx.fillStyle = `rgba(${r},${g},${b},${brightness})`;
     ctx.beginPath();
     ctx.arc(pos.x, pos.y, screenSize * 0.5, 0, Math.PI * 2);
     ctx.fill();
   });
   
-  // Draw dust lanes (dark bands between arms) with subtle effect
+  // Dust lanes
   ctx.save();
   ctx.globalCompositeOperation = 'multiply';
   ctx.globalAlpha = 0.15;
   
   for (let lane = 0; lane < 4; lane++) {
-    const laneAngle = (lane / 4) * Math.PI * 2 + Math.PI / 4; // offset from arms
+    const laneAngle = (lane / 4) * Math.PI * 2 + Math.PI / 4;
     for (let t = 0.1; t < 0.8; t += 0.15) {
       const dist = 0.05 + t * 0.35;
       const angle = laneAngle + t * 2.8 * Math.PI;
-      const x = 0.50 + Math.cos(angle) * dist;
-      const y = 0.48 + Math.sin(angle) * dist * 0.55;
+      const fx = 0.50 + Math.cos(angle) * dist;
+      const fy = 0.50 + Math.sin(angle) * dist;
       
-      const pos = toScreen(x, y);
+      const pos = toScreen(fx, fy);
       const r = 0.025 * width * zoom;
       
       if (pos.x + r < 0 || pos.x - r > width || pos.y + r < 0 || pos.y - r > height) continue;
@@ -341,14 +359,6 @@ export function renderGreatRift(
   zoom: number,
   time: number
 ) {
-  const toScreen = (wx: number, wy: number) => {
-    const px = wx * width;
-    const py = wy * height;
-    const sx = (px - camX - width / 2) * zoom + width / 2;
-    const sy = (py - camY - height / 2) * zoom + height / 2;
-    return { x: sx, y: sy };
-  };
-  
   ctx.save();
   const steps = 40;
   
@@ -364,9 +374,9 @@ export function renderGreatRift(
     for (let i = 0; i <= steps; i++) {
       const t = i / steps;
       const wx = 0.05 + t * 0.90;
-      const wy = 0.39 + Math.sin(t * Math.PI * 2.2 + time * 0.006 + pass * 0.2) * 0.035
+      const wy = 0.44 + Math.sin(t * Math.PI * 2.2 + time * 0.006 + pass * 0.2) * 0.035
                        + Math.sin(t * Math.PI * 5 + time * 0.003) * 0.01;
-      const pt = toScreen(wx, wy);
+      const pt = applyPerspective(wx, wy, width, height, camX, camY, zoom);
       if (i === 0) ctx.moveTo(pt.x, pt.y);
       else ctx.lineTo(pt.x, pt.y);
     }

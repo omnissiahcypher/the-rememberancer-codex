@@ -1,0 +1,322 @@
+[
+  {
+    "id": "emperor_golden_throne",
+    "title": "The Emperor Upon the Golden Throne",
+    "artist": "John Blanche",
+    "isOfficial": true,
+    "description": "The most iconic image in all of Warhammer 40,000: the God-Emperor of Mankind seated on his arcane life-sustaining Golden Throne, deep within the Imperial Palace on Holy Terra. Originally published in 1987, this sepia-tinted fusion of the ornate and the macabre established the visual soul of 40K's grimdark aesthetic. Blanche's signature style — dense, chaotic, almost religious iconography — captures the Emperor as a figure both divine and horrifying, a corpse-god kept alive by the sacrifice of a thousand souls each day. No single image has done more to define Warhammer 40,000 across its four-decade history.",
+    "imageUrl": "https://www.warhammerart.com/cdn/shop/files/JB447C.jpg?v=1741516046&width=800",
+    "category": "portrait",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "emperor_vs_horus_smith",
+    "title": "The Emperor Confronts Horus",
+    "artist": "Adrian Smith",
+    "isOfficial": true,
+    "description": "Adrian Smith's definitive depiction of the climactic duel at the heart of the Horus Heresy — the moment the Master of Mankind faces his most beloved and corrupted son, the Warmaster Horus, aboard the battle-barge Vengeful Spirit. The composition crackles with psychic energy and martial fury, two impossibly powerful demigods locked in a conflict that will decide the fate of the galaxy. This painting became the foundational image for how fans visualize one of fiction's most tragic confrontations. The Emperor's golden brilliance against Horus's Chaos-warped darkness captures the essential binary of 40K lore.",
+    "imageUrl": "https://preview.redd.it/the-emperor-vs-horus-by-adrian-smith-v0-5ju01yed5it51.png?auto=webp&s=d74204648e986473aeba899e45fe492da69a9300",
+    "category": "battle",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "emperor_vs_horus_1990",
+    "title": "Horus vs the Emperor — 1990 Cover",
+    "artist": "Adrian Smith",
+    "isOfficial": true,
+    "description": "The original 1990 cover painting that introduced millions of hobbyists to the central tragedy of the Horus Heresy — the Emperor of Mankind and Warmaster Horus locked in their final death-struggle aboard the Vengeful Spirit. Rendered with raw, visceral energy in Smith's early style, this piece defined the visual language of the Heresy for an entire generation before the Horus Heresy novel series expanded the lore. Available as an official print from Warhammer Art, it represents the moment the Imperium was born from catastrophe and loss. Its composition — the Emperor mortally wounded, Horus triumphant and corrupted — remains haunting and instantly recognizable.",
+    "imageUrl": "https://www.warhammerart.com/cdn/shop/files/Horus-vs-the-Emperor-1990.jpg?v=1741515943&width=1200",
+    "category": "battle",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "sanguinius_eternity_gate_roberts",
+    "title": "Sanguinius at the Eternity Gate",
+    "artist": "Neil Roberts",
+    "isOfficial": true,
+    "description": "Neil Roberts' cover art depicting the Angel — Sanguinius, Primarch of the Blood Angels — making his last stand before the Eternity Gate, the final portal to the Emperor's sanctum during the Siege of Terra. Alone, Sanguinius held back legions of daemons and traitors while the Emperor prepared a desperate gambit to teleport aboard Horus's flagship. Roberts renders him in burnished gold against a tide of darkness, his white wings spread in defiance, a figure of tragic heroism. The scene is one of the most beloved in 40K — Sanguinius knew he would die, yet he held the line anyway.",
+    "imageUrl": "https://pbs.twimg.com/media/GKgMN2bWsAAjdWI.jpg",
+    "category": "heroic",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "sanguinius_eternity_gate_sweep",
+    "title": "The Last Angel — Siege of the Eternity Gate",
+    "artist": "Neil Roberts",
+    "isOfficial": true,
+    "description": "A sweeping, cinematic depiction of Sanguinius defending the Eternity Gate on the eve of the Siege of Terra's final hours — one of the most emotionally charged scenes in all of Warhammer lore. The Angel stands radiant amid the carnage, surrounded by fallen Blood Angels and the massed ranks of Chaos, his expression resolute in the face of certain doom. Roberts's richly saturated palette emphasizes the contrast between Sanguinius's celestial purity and the corrupted tide washing against him. His death at the hands of Horus, which follows soon after, would echo through ten thousand years of Blood Angels lore as the original sin that birthed the Black Rage.",
+    "imageUrl": "https://external-preview.redd.it/sanguinius-at-the-eternity-gate-covert-art-by-neil-roberts-v0-RoH8ucjeMAaiiOJQTtLdc-9FeoyKL1j9h67Taz8k8uA.jpg?auto=webp&s=e0233351370a53445d6abb9189b46312c0f73b9b",
+    "category": "heroic",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "siege_of_terra_eddy",
+    "title": "The Siege of Terra",
+    "artist": "Eddy González Dávila",
+    "isOfficial": false,
+    "description": "A breathtaking panoramic fan artwork depicting the final, apocalyptic phase of the Horus Heresy — the Siege of Terra — as traitor and loyalist forces clash beneath the iron skies of the Imperial Palace. González Dávila renders the battle in breathtaking scale, with Titans trading fire, drop pods raining from orbit, and the vast architecture of the Palace looming as both fortress and funeral monument. The piece captures the feeling of Armageddon itself — every inch of the canvas filled with the dying of one age and the birth of another. It stands among the most highly rated pieces on 40K Gallery.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2021/05/Siege-of-Terra.jpg",
+    "category": "battle",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "siege_of_terra_otazu",
+    "title": "Apotheosis — The End of the Siege",
+    "artist": "Cristian Otazu",
+    "isOfficial": false,
+    "description": "A magnificent vertical composition capturing the mythic conclusion of the Siege of Terra — the Emperor ascending to confront Horus, framed by the baroque grandeur of the Imperial Palace and the screaming madness of the Chaos pantheon looking on. Otazu blends the baroque with the cosmic, portraying this pivotal event as something between a religious tableau and a cosmic tragedy, with the God-Emperor rising as a figure of doomed sacrifice rather than triumphant war. The deep contrasts between golden Imperial light and the roiling darkness of Chaos make this one of the most visually arresting interpretations of the Horus Heresy's climax.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2024/12/Siege-of-Terra-Art.jpg",
+    "category": "battle",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "siege_of_terra_warhawk",
+    "title": "Siege of Terra — Warhawk",
+    "artist": "Neil Roberts",
+    "isOfficial": true,
+    "description": "The official cover art for 'Warhawk', a Siege of Terra novel depicting Jaghatai Khan and the White Scars' desperate effort to break the traitor siege and reclaim the Lion's Gate Spaceport. Roberts paints the Khan as a lightning-fast apparition of bronze and wind, his jet bike barely touching the ground as he hurls himself at the enemy. The piece exemplifies the later Horus Heresy art style — vivid, high-contrast, operatic in scale — and shows the Siege in a more kinetic, hopeful register than the grimdark panoramas of the Palace's fall. An officially licensed print from Warhammer Art.",
+    "imageUrl": "https://www.warhammerart.com/cdn/shop/files/Siege-of-Terra-Warhawk-cover.jpg?v=1741515206&width=1200",
+    "category": "battle",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "siege_of_terra_end_death",
+    "title": "The End and the Death",
+    "artist": "Neil Roberts",
+    "isOfficial": true,
+    "description": "The cover artwork for the final volumes of the Siege of Terra series, depicting the very end of the Horus Heresy in Roberts's sweeping, emotionally devastating style — the moment the Emperor and Horus finally meet in their apocalyptic last confrontation. This piece represents the culmination of decades of storytelling and decades of fan imagination: the death of Horus, the crippling of the Emperor, and the beginning of the dark age the Imperium would never escape. As the capstone of an 80-novel series, it carries extraordinary weight, every brush stroke loaded with the tragedy of what was lost.",
+    "imageUrl": "https://www.warhammerart.com/cdn/shop/files/THEENDANDTHEDEATH-SIEGEOFTERRA-02-THUMB.jpg?v=1753267431&width=1200",
+    "category": "tragic",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "dropsite_massacre_isstvan",
+    "title": "The Urgall Depression — Drop Site Massacre",
+    "artist": "Games Workshop",
+    "isOfficial": true,
+    "description": "The Warhammer Community's official illustration depicting the Drop Site Massacre of Isstvan V — the blackest day of the Horus Heresy, where four traitor legions turned on their loyalist brothers and slaughtered the Iron Hands, Salamanders, and Raven Guard in a carefully orchestrated ambush. The image renders the black sands of Isstvan V soaked in the blood of heroes and traitors alike, with drop pods still raining from the sky and the Urgall Depression transformed into a charnel house. The Drop Site Massacre effectively broke the back of the loyalist Astartes forces and left Horus' path to Terra clear.",
+    "imageUrl": "https://assets.warhammer-community.com/24-isstvanvlore-wide3-3buzelfo4u.jpg",
+    "category": "battle",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "dropsite_massacre_born_of_flame",
+    "title": "Born of Flame — The Salamanders at Isstvan V",
+    "artist": "Neil Roberts",
+    "isOfficial": true,
+    "description": "The cover art for 'Born of Flame', depicting the Salamanders Legion during the Drop Site Massacre — arguably the most gut-wrenching loyalist defeat of the Horus Heresy. Roberts captures a Salamander standing defiant amid the carnage of Isstvan V's black sands, the horror of betrayal written in the composition as the four hidden traitor legions reveal themselves. Vulkan's sons were nearly annihilated that day, and their Primarch himself would be captured and subjected to unspeakable torments. The artwork's warm, fire-touched palette contrasts poignantly with the cold treachery of the scene.",
+    "imageUrl": "https://preview.redd.it/born-of-flame-cover-art-drop-site-massacre-on-istvaan-v-v0-0sqjl1gjp0561.jpg?width=811&format=pjpg&auto=webp&s=0968c97cf1c67614c1d19b8640028c8fa14b5e24",
+    "category": "tragic",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "horus_lupercal_portrait",
+    "title": "Horus Lupercal — The Warmaster",
+    "artist": "Unknown (40K Gallery)",
+    "isOfficial": false,
+    "description": "A striking portrait of Horus Lupercal, Primarch of the Sons of Horus and Warmaster of the Imperium before his fall — depicted as a figure of overwhelming authority and martial grandeur, the Chaos gifts beginning to manifest in his corrupted plate. This interpretation presents Horus as something genuinely terrifying: not merely a powerful warrior, but an entity elevated by four gods of Chaos into something half-mortal, half-divine, and wholly damned. The piece invites the viewer to understand why the greatest human civilization ever assembled nearly fell to follow this one being. The tragedy is in how compelling he remains even at the height of his corruption.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2023/04/Horus-Lupercal.jpg",
+    "category": "portrait",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "horus_abaddon_luna_wolves",
+    "title": "Horus and Abaddon — Sons of the Warmaster",
+    "artist": "Games Workshop",
+    "isOfficial": true,
+    "description": "A pre-Heresy depiction of Horus alongside his first captain Ezekyle Abaddon as Luna Wolves — brothers in arms before the corruption of Chaos claimed them both and turned the brightest champions of the Imperium into its greatest enemies. The image carries an aching sense of dramatic irony: two men who would ultimately destroy everything they stand for in this moment, depicted at the apex of their loyalty and glory. Abaddon, who would survive Horus's death to become the Despoiler and lead twelve Black Crusades, inherited the ambition that consumed his primarch. This image captures the 'before' that makes the 'after' so devastating.",
+    "imageUrl": "https://static.wikia.nocookie.net/warhammer40k/images/7/7c/HorusAbaddonLunaWolves.jpg/revision/latest?cb=20200526080516",
+    "category": "portrait",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "fall_of_cadia_roberts",
+    "title": "The Fall of Cadia",
+    "artist": "Neil Roberts",
+    "isOfficial": true,
+    "description": "Neil Roberts's depiction of the Fall of Cadia — the apocalyptic event that ended the 13th Black Crusade, shattered the Pylons that kept the Eye of Terror contained, and broke the fortress-world that had guarded humanity's flank for ten thousand years. The painting captures the final, cataclysmic moments as Abaddon's Blackstone Fortress plunges into Cadia's surface, a death blow that consigns the entire planet to destruction. 'Cadia stands' had been the rallying cry of the Imperium for millennia; its fall triggered the birth of the Great Rift and the beginning of the Age of the Dark Imperium.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2024/01/The-Fall-of-Cadia.jpg",
+    "category": "tragic",
+    "era": "13th Black Crusade"
+  },
+  {
+    "id": "cicatrix_maledictum",
+    "title": "The Cicatrix Maledictum — The Great Rift",
+    "artist": "Michele Boceda",
+    "isOfficial": false,
+    "description": "Michele Boceda's interpretation of the Cicatrix Maledictum — the Great Rift — the galaxy-spanning warp tear born from the fall of Cadia that split the Imperium of Man in two and heralded the beginning of the Era Indomitus. The piece renders the Rift as a cosmic wound of impossible scale, screaming warp energy visible from billions of light years away, a festering gash in the fabric of reality through which daemons pour into realspace unchecked. The Cicatrix Maledictum is perhaps the single most significant event in modern 40K lore, representing the end of one age and the dawn of something far darker.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2022/04/Cicatrix.jpg",
+    "category": "landscape",
+    "era": "Era Indomitus"
+  },
+  {
+    "id": "guilliman_resurrection",
+    "title": "Roboute Guilliman — The Avenging Son Returns",
+    "artist": "Mark Holmes",
+    "isOfficial": true,
+    "description": "Mark Holmes's official portrait of Roboute Guilliman, Primarch of the Ultramarines and Lord Commander of the Imperium, as he appears following his resurrection in 999.M41 — clad in the Armour of Fate and wielding the Emperor's Sword, a relic imbued with a fragment of the Master of Mankind's own psychic power. After nearly ten thousand years in stasis, Guilliman was revived by Archmagos Cawl and the Ynnari to lead the Indomitus Crusade and stabilize an Imperium reeling from the birth of the Great Rift. His return represents the single greatest shift in 40K's modern era, and Holmes captures the mixture of ancient authority and fresh, horrified grief at what the Imperium has become.",
+    "imageUrl": "https://www.warhammerart.com/cdn/shop/files/Roboute-Guilliman-Primarch-of-the-Ultramarines.jpg?v=1741516175&width=800",
+    "category": "portrait",
+    "era": "Era Indomitus"
+  },
+  {
+    "id": "battle_of_macragge",
+    "title": "The Battle of Macragge",
+    "artist": "Cristian Otazu",
+    "isOfficial": false,
+    "description": "A grand-scale fan artwork depicting the Battle of Macragge — one of the most devastating Tyranid invasions in Imperial history, where Hive Fleet Behemoth descended upon the Ultramarines' homeworld and nearly consumed it entirely. The entire 1st Company of the Ultramarines was lost holding the polar fortresses against the unending swarm, and the system's space fleets were annihilated in orbit in a desperate effort to stop the hive ships. Otazu renders the battle as a terrifying collision of baroque Imperial architecture and the overwhelming biological horror of the Tyranid menace, the blue and gold of Ultramar drowning in the chitinous tide.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2025/01/Battle-for-Macragge.jpg",
+    "category": "battle",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "hive_fleet_behemoth",
+    "title": "Hive Fleet Behemoth Descends",
+    "artist": "Alex Boyd",
+    "isOfficial": true,
+    "description": "Alex Boyd's sweeping official artwork depicting the Bio-ships of Hive Fleet Behemoth descending on an Imperial world — one of the most viscerally terrifying images of the Tyranid threat in all of 40K's visual history. Boyd renders the hive ships as organic nightmares, living vessels of impossible scale that dwarf anything the Imperium can field, trailing bio-matter and spore clouds as they fall from orbit. The image communicates the core horror of the Tyranid threat: not individual monsters, but an entire ecosystem of predatory life bent entirely toward the consumption of all other life. The scale alone conveys hopelessness.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2021/02/Hive-Fleet-Behemoth.jpg",
+    "category": "fleet",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "hive_ships_void",
+    "title": "The Swarm Eternal — Tyranid Hive Ships in the Void",
+    "artist": "Unknown (40K Gallery)",
+    "isOfficial": false,
+    "description": "A spectacular space-combat artwork depicting Tyranid Hive Ships in the void — the organic, cathedral-like bio-constructs that serve as the warp-capable transport and command vessels of the Tyranid swarm. Unlike any other fleet in 40K, Tyranid ships are living organisms that can regenerate, adapt, and evolve between engagements, making them unlike any conventional enemy the Imperium has faced. The piece captures their terrible beauty: creatures grown into the form of warships, their bioluminescent forms drifting through the dark between stars, patient and inevitable as death itself.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2022/11/Hive-Ship.jpg",
+    "category": "fleet",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "tyranids_vs_orks",
+    "title": "Where Two Hungers Meet — Tyranids vs Orks",
+    "artist": "Games Workshop",
+    "isOfficial": true,
+    "description": "An official Warhammer 40K artwork depicting the collision of two of the galaxy's most brutal and biologically-driven species: the Tyranid swarm and the Ork hordes — two unstoppable forces meeting in a cataclysm of fang, claw, and raw physical power. The image is grimdark in the truest sense: there is no heroism here, only the grinding machinery of biological war, two species locked in an eternal competition for dominance of the food chain. It embodies the setting's darkest truth — that even if humanity were somehow removed from the equation, the galaxy would still be consumed by war.",
+    "imageUrl": "https://www.warhammerart.com/cdn/shop/files/Tyranids-vs-Orks.jpg?v=1741514847&width=1200",
+    "category": "battle",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "crimson_fists_last_stand",
+    "title": "The Crimson Fists — Last Stand at New Rynn City",
+    "artist": "Karl Kopinski",
+    "isOfficial": true,
+    "description": "Karl Kopinski's masterwork — widely cited as one of the greatest single pieces of Warhammer 40K art ever created — depicts Chapter Master Pedro Kantor and the remnants of the Crimson Fists making their desperate last stand against a horde of Orks at the walls of New Rynn City. The composition is extraordinary: the Space Marines are surrounded, outnumbered, and clearly doomed, yet they face the greenskin tide with absolute, unflinching resolve. Kopinski's gritty, detail-packed style captures every dent in the ceramite, every spent shell casing, every snarling Ork face — a testament to why the Astartes are the Imperium's last, best hope.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2023/07/Crimson-Fists.jpg",
+    "category": "heroic",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "abaddon_the_despoiler",
+    "title": "Abaddon the Despoiler — Warmaster of Chaos",
+    "artist": "Paul Dainton",
+    "isOfficial": true,
+    "description": "Paul Dainton's official portrait of Abaddon the Despoiler — Warmaster of Chaos, bearer of the Talon of Horus, inheritor of Horus Lupercal's legacy and the man who finally succeeded in breaking Cadia after twelve Black Crusades spanning ten thousand years. Dainton renders Abaddon as a figure of terrifying magnificence, every inch of his Terminator armor etched with ten millennia of slaughter, his topknot the surviving remnant of the Luna Wolf he once was. The piece captures why Abaddon is the most feared mortal being in the galaxy — not a raging berserker, but a supremely patient and coldly intelligent conqueror.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2024/06/Abaddon-the-Despoiler-1.jpg",
+    "category": "portrait",
+    "era": "Age of the Dark Imperium"
+  },
+  {
+    "id": "night_lords_diana_franco",
+    "title": "Night Lords — Children of the Dark",
+    "artist": "Diana Franco",
+    "isOfficial": false,
+    "description": "Diana Franco's chilling fan artwork depicting the Night Lords Traitor Legion — Konrad Curze's children, the masters of psychological warfare and terror who wage war not to conquer but to break the minds of those who resist. Franco renders them as they appear in Aaron Dembski-Bowden's trilogy: gothic predators adorned with the flayed skins of their victims, lurking in the shadows of shattered infrastructure, using fear itself as a weapon. The deep blue armor and lightning bolt iconography are contrasted against scenes of horrifying violence, perfectly capturing why the Night Lords are considered among the most disturbing factions in all of 40K.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2022/10/Night-Lords-1.jpg",
+    "category": "horror",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "hive_city_spires",
+    "title": "Hive City Spires — The Underhive Ascent",
+    "artist": "Pete Ashford",
+    "isOfficial": false,
+    "description": "Pete Ashford's haunting vertical composition depicting the impossible architecture of a Warhammer 40K Hive City — those planet-spanning megastructures housing billions of workers, mutants, gangers, and sinners in layer upon layer of industrial horror. The Hive City is one of 40K's most distinctive environmental concepts: structures so old they have developed geological strata of their own, with the underhive consisting of forgotten districts crushed beneath millennia of new construction. Ashford captures the sense of scale and suffocation perfectly — spires piercing a poisonous sky, each level home to its own ecosystem of crime, faith, and industrial servitude.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2021/12/Hive-City-Spires.jpg",
+    "category": "landscape",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "hive_city_ozminski",
+    "title": "The Eternal City — Hive World",
+    "artist": "Mateusz Ozminski",
+    "isOfficial": false,
+    "description": "Mateusz Ozminski's expansive wide-format artwork depicting a Hive World from afar — one of the most common world types in the Imperium of Man, each supporting populations of billions packed into continent-spanning arcologies of steel, concrete, and toxic byproduct. The sheer density and implied scale of the structure is staggering: a city the size of a small continent, drowning in pollution and the grey light of a distant sun, every surface encrusted with the architecture of industrial war production. In the 41st Millennium, such worlds are factories for soldiers and war materiel, their billions of inhabitants born to labor and die in service of the Emperor.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2021/02/Hive-City.jpg",
+    "category": "landscape",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "space_marines_through_ages",
+    "title": "Adeptus Astartes — Through the Ages",
+    "artist": "Games Workshop",
+    "isOfficial": true,
+    "description": "A defining piece of official GW artwork showcasing the Space Marines in the early codex era — power-armored demigods depicted with a blend of classical heroic art and science fiction brutalism that established the visual template for the Adeptus Astartes enduring to this day. The Space Marine has become one of the most recognizable icons in all of tabletop gaming, and pieces like this capture why: the combination of medieval religious iconography, futuristic weaponry, and impossible physical presence creates a figure that feels genuinely mythological. These early codex images shaped the imagination of a generation of 40K players.",
+    "imageUrl": "https://assets.warhammer-community.com/art_spacemarines-oct03-image2-fiwd8qcp07.jpg",
+    "category": "portrait",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "inquisitor_marek_okon",
+    "title": "Inquisitor",
+    "artist": "Marek Okon",
+    "isOfficial": true,
+    "description": "Marek Okon's celebrated cover artwork for the 'Inquisitor' novel series — one of the most praised pieces of modern official 40K art, rated 5/5 on 40K Gallery. Okon renders an Inquisitor of the Holy Ordos in cinematic detail, a lone figure of the Imperium's secret police silhouetted against darkness, every element of the armor and equipment telling a story of decades spent hunting the enemies of humanity across the galaxy. Okon's style — influenced by his work in games and film — brings a photorealistic quality to the 40K aesthetic, grounding the fantastical in the tangibly real. This ArtStation piece is frequently cited as one of the finest examples of contemporary official 40K illustration.",
+    "imageUrl": "https://cdna.artstation.com/p/assets/images/images/000/066/852/large/Inquisitor_web.jpg?1400160365",
+    "category": "portrait",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "legion_of_the_damned",
+    "title": "Legion of the Damned",
+    "artist": "Marek Okon",
+    "isOfficial": true,
+    "description": "Marek Okon's official artwork depicting the Legion of the Damned — those ghostly, burning apparitions of Space Marines who appear without warning in humanity's darkest hours, slaughter the enemies of the Imperium with preternatural ferocity, and then vanish as mysteriously as they came. Their origin is one of 40K's great mysteries, with theories ranging from psyker manifestation to the literal dead of the Fire Hawks Chapter given new purpose by the Emperor. Okon renders them as they should be: terrifying spectral warriors whose black armor blazes with bone-white symbols, their every movement radiating supernatural menace. Rated 4.8/5 on 40K Gallery.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2020/11/Legion-of-the-Damned.jpg",
+    "category": "horror",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "fulgrim_daemon_primarch",
+    "title": "Fulgrim — The Daemon Primarch of Slaanesh",
+    "artist": "Unknown (40K Gallery)",
+    "isOfficial": false,
+    "description": "A fan artwork depicting Fulgrim, the Phoenix Lord, as he appears in his final, damned form: a serpentine Daemon Primarch of Slaanesh, his once-beautiful form stretched into something inhuman and terrible by ten thousand years of service to the Prince of Pleasure. Fulgrim's fall is one of the Heresy's most tragic arcs — the most aesthetically gifted Primarch, consumed by his own pursuit of perfection and corrupted through the Blade of Laer into the very thing he despised. The artwork captures the horrific beauty of his transformation, the Phoenix become something that mocks the idea of transcendence. His return in the modern 40K era makes this piece resonate with new dread.",
+    "imageUrl": "https://artwork.40k.gallery/wp-content/uploads/2024/11/Fulgrim-768x1187.jpg.webp",
+    "category": "horror",
+    "era": "Age of the Dark Imperium"
+  },
+  {
+    "id": "shadow_in_the_warp",
+    "title": "Shadow in the Warp — The Tyranid Psychic Veil",
+    "artist": "Games Workshop",
+    "isOfficial": true,
+    "description": "An official GW artwork depicting the psychic phenomenon known as the 'Shadow in the Warp' — the psychic emanation of a Tyranid Hive Fleet that blots out all warp-based communication, drives psykers mad, and isolates targeted worlds from the broader Imperium before the physical swarm even arrives. The image is among 40K's most conceptually disturbing pieces: it visualizes something that cannot truly be seen, a psychic scream of predatory hunger that presages total annihilation. The Tyranid threat is unique in 40K in that it offers no possibility of negotiation, conversion, or coexistence — only consumption.",
+    "imageUrl": "https://www.warhammerart.com/cdn/shop/files/Shadow-in-the-Warp.jpg?v=1741514841&width=800",
+    "category": "horror",
+    "era": "41st Millennium"
+  },
+  {
+    "id": "urgall_depression_map",
+    "title": "The Urgall Depression — Field of Slaughter",
+    "artist": "Games Workshop",
+    "isOfficial": true,
+    "description": "An official Games Workshop map-art piece depicting the Urgall Depression on Isstvan V in the aftermath of the Drop Site Massacre — the killing ground where the Iron Hands, Salamanders, and Raven Guard were betrayed and slaughtered by four hidden traitor legions. The image functions simultaneously as a military record and an atmospheric piece of lore, showing the geography that Horus engineered as a death trap: the ridge lines where traitors waited, the drop zones where loyalists landed not knowing they had arrived in a killing ground. It represents the moment the Horus Heresy truly became a war the Imperium could lose.",
+    "imageUrl": "https://static.wikia.nocookie.net/warhammer40k/images/e/e4/Urgall_Depression_Aftermath.png/revision/latest?cb=20140415173824",
+    "category": "landscape",
+    "era": "Horus Heresy"
+  },
+  {
+    "id": "light_in_hive_city",
+    "title": "Light in the Hive City",
+    "artist": "Sergei Panin",
+    "isOfficial": false,
+    "description": "Sergei Panin's striking ArtStation piece offers a rare, contemplative perspective on the 40K universe — a single light source illuminating a claustrophobic Hive City underbelly, the scale of human life reduced to insignificance against the towering industrial architecture. Where most 40K art celebrates war and destruction, this piece finds the quiet horror in everyday life for the Imperium's billions: small figures lost in a machine built to grind them. It exemplifies a growing trend in 40K fan art toward atmospheric environmental work that communicates the setting's horror through absence and scale rather than explicit violence.",
+    "imageUrl": "https://cdnb.artstation.com/p/assets/images/images/025/692/291/large/sergei-panin-sergei-panin-week-12-update.jpg?1586629036",
+    "category": "landscape",
+    "era": "41st Millennium"
+  }
+]

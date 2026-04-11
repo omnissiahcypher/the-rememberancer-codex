@@ -10,7 +10,17 @@ import {
   type FactionPresence,
 } from "../data/galaxyData";
 import { drawFactionEmblem } from "./FactionEmblems";
-import { renderProceduralGalaxy, renderGreatRift } from "./ProceduralGalaxy";
+import { renderProceduralGalaxy, renderGreatRift, applyPerspective } from "./ProceduralGalaxy";
+import { ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
+
+// Lazy-load region data
+let _regionsCache: typeof import("../data/galaxyRegions") | null = null;
+async function getRegionData() {
+  if (!_regionsCache) {
+    _regionsCache = await import("../data/galaxyRegions");
+  }
+  return _regionsCache;
+}
 
 interface GalaxyMapProps {
   currentEra: number;
@@ -73,23 +83,30 @@ function drawPlanet3D(
   ctx.arc(x, y, radius, 0, Math.PI * 2);
   ctx.fill();
 
-  // Surface texture
-  ctx.globalAlpha = 0.12;
+  // Slow spinning surface texture
+  ctx.globalAlpha = 0.15;
   const seed = planetId.charCodeAt(0) * 137 + planetId.charCodeAt(1) * 37;
-  for (let i = 0; i < 5; i++) {
-    const ang = (seed + i * 72 + time * 0.3) * (Math.PI / 180);
-    const d = radius * 0.35 * ((i % 3 + 1) / 3);
-    ctx.fillStyle = i % 2 === 0 ? `rgba(${lr},${lg},${lb},0.25)` : `rgba(${dr},${dg},${db},0.35)`;
-    ctx.beginPath();
-    ctx.arc(x + Math.cos(ang) * d, y + Math.sin(ang) * d, radius * (0.12 + (i % 3) * 0.08), 0, Math.PI * 2);
-    ctx.fill();
+  for (let i = 0; i < 6; i++) {
+    // Slow spinning: time * 0.008 gives gentle rotation
+    const ang = (seed + i * 60 + time * 0.008 * (60 + (seed % 40))) * (Math.PI / 180);
+    const d = radius * 0.38 * ((i % 3 + 1) / 3);
+    const px = x + Math.cos(ang) * d;
+    const py = y + Math.sin(ang) * d;
+    // Only draw spots within the planet circle
+    const dist = Math.hypot(px - x, py - y);
+    if (dist < radius * 0.85) {
+      ctx.fillStyle = i % 2 === 0 ? `rgba(${lr},${lg},${lb},0.25)` : `rgba(${dr},${dg},${db},0.35)`;
+      ctx.beginPath();
+      ctx.arc(px, py, radius * (0.1 + (i % 3) * 0.07), 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
   ctx.globalAlpha = 1;
 
-  // Specular
+  // Specular highlight
   const specGrad = ctx.createRadialGradient(lx, ly, 0, lx, ly, radius * 0.55);
-  specGrad.addColorStop(0, "rgba(255,255,255,0.4)");
-  specGrad.addColorStop(0.5, "rgba(255,255,255,0.06)");
+  specGrad.addColorStop(0, "rgba(255,255,255,0.35)");
+  specGrad.addColorStop(0.5, "rgba(255,255,255,0.05)");
   specGrad.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = specGrad;
   ctx.beginPath();
@@ -117,6 +134,108 @@ function drawPlanet3D(
   ctx.restore();
 }
 
+// Renders faction territory boundaries as semi-transparent shaded areas
+function drawTerritories(
+  ctx: CanvasRenderingContext2D,
+  territories: Array<{ factionId: string; points: { x: number; y: number }[]; opacity: number }>,
+  currentEra: number,
+  width: number,
+  height: number,
+  camX: number,
+  camY: number,
+  zoom: number
+) {
+  territories.forEach(terr => {
+    const faction = getFactionById(terr.factionId);
+    if (!faction) return;
+    
+    const screenPoints = terr.points.map(p => 
+      applyPerspective(p.x, p.y, width, height, camX, camY, zoom)
+    );
+    
+    if (screenPoints.length < 3) return;
+    
+    // Check if any point is on screen
+    const anyVisible = screenPoints.some(p => p.x > -200 && p.x < width + 200 && p.y > -200 && p.y < height + 200);
+    if (!anyVisible) return;
+    
+    ctx.save();
+    
+    // Draw filled territory with gradient
+    ctx.globalAlpha = terr.opacity * 0.12;
+    ctx.fillStyle = faction.color;
+    ctx.beginPath();
+    
+    // Use quadratic curves for smooth organic boundaries
+    if (screenPoints.length >= 3) {
+      ctx.moveTo(
+        (screenPoints[0].x + screenPoints[screenPoints.length - 1].x) / 2,
+        (screenPoints[0].y + screenPoints[screenPoints.length - 1].y) / 2
+      );
+      for (let i = 0; i < screenPoints.length; i++) {
+        const next = screenPoints[(i + 1) % screenPoints.length];
+        const midX = (screenPoints[i].x + next.x) / 2;
+        const midY = (screenPoints[i].y + next.y) / 2;
+        ctx.quadraticCurveTo(screenPoints[i].x, screenPoints[i].y, midX, midY);
+      }
+    }
+    ctx.closePath();
+    ctx.fill();
+    
+    // Draw border
+    ctx.globalAlpha = terr.opacity * 0.35;
+    ctx.strokeStyle = faction.color;
+    ctx.lineWidth = Math.max(1, 1.5 * zoom);
+    ctx.setLineDash([6 * zoom, 4 * zoom]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    
+    ctx.restore();
+  });
+}
+
+// Draw region name labels
+function drawRegionLabels(
+  ctx: CanvasRenderingContext2D,
+  regions: Array<{ name: string; x: number; y: number; fontSize: number; color: string; showInEras: number[] }>,
+  currentEra: number,
+  width: number,
+  height: number,
+  camX: number,
+  camY: number,
+  zoom: number
+) {
+  regions.forEach(region => {
+    // Check era visibility
+    if (!region.showInEras.includes(-1) && !region.showInEras.includes(currentEra)) return;
+    
+    const pos = applyPerspective(region.x, region.y, width, height, camX, camY, zoom);
+    
+    if (pos.x < -100 || pos.x > width + 100 || pos.y < -100 || pos.y > height + 100) return;
+    
+    const baseFontSize = 9 * region.fontSize;
+    const fontSize = Math.max(6, baseFontSize * zoom);
+    
+    // Only show smaller labels when zoomed in enough
+    if (region.fontSize < 0.8 && zoom < 0.8) return;
+    
+    ctx.save();
+    ctx.font = `${fontSize}px 'Cinzel', serif`;
+    ctx.textAlign = "center";
+    ctx.fillStyle = region.color;
+    ctx.globalAlpha = Math.min(0.5, zoom * 0.3 + 0.1) * (region.fontSize > 1.0 ? 1.2 : 0.8);
+    
+    // Text shadow for readability
+    ctx.shadowColor = "rgba(0,0,0,0.8)";
+    ctx.shadowBlur = 4;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    
+    ctx.fillText(region.name, pos.x, pos.y);
+    ctx.restore();
+  });
+}
+
 export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, onOpenSubFactions }: GalaxyMapProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [camera, setCamera] = useState<Camera>({ x: 0, y: 0, zoom: 1 });
@@ -127,12 +246,35 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
   const animFrameRef = useRef<number>(0);
   const timeRef = useRef(0);
   const touchRef = useRef<{ x: number; y: number; dist?: number; cX?: number; cY?: number } | null>(null);
+  const regionDataRef = useRef<{
+    regions: Array<{ name: string; x: number; y: number; fontSize: number; color: string; showInEras: number[] }>;
+    territories: Array<{ factionId: string; eraRanges: { startEra: number; endEra: number }[]; points: { x: number; y: number }[]; opacity: number }>;
+  } | null>(null);
 
-  // World-to-screen transform
+  // Load region data
+  useEffect(() => {
+    getRegionData().then(mod => {
+      regionDataRef.current = {
+        regions: mod.galaxyRegions,
+        territories: mod.factionTerritories,
+      };
+    });
+  }, []);
+
+  // World-to-screen transform using perspective
   const w2s = useCallback((wx: number, wy: number, cam: Camera, W: number, H: number) => {
-    const sx = (wx * W - cam.x - W / 2) * cam.zoom + W / 2;
-    const sy = (wy * H - cam.y - H / 2) * cam.zoom + H / 2;
-    return { x: sx, y: sy };
+    return applyPerspective(wx, wy, W, H, cam.x, cam.y, cam.zoom);
+  }, []);
+
+  // Zoom controls
+  const handleZoomIn = useCallback(() => {
+    setCamera(prev => ({ ...prev, zoom: Math.min(8, prev.zoom * 1.3) }));
+  }, []);
+  const handleZoomOut = useCallback(() => {
+    setCamera(prev => ({ ...prev, zoom: Math.max(0.3, prev.zoom / 1.3) }));
+  }, []);
+  const handleZoomReset = useCallback(() => {
+    setCamera({ x: 0, y: 0, zoom: 1 });
   }, []);
 
   // Render loop
@@ -156,38 +298,65 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.restore();
 
-      // Procedural galaxy background
+      // Procedural galaxy background (with perspective built in)
       renderProceduralGalaxy(ctx, W, H, cam.x, cam.y, cam.zoom, timeRef.current);
+
+      // Faction territories (drawn under planets)
+      if (regionDataRef.current) {
+        const activeTerritories = regionDataRef.current.territories.filter(t => 
+          t.eraRanges.some(r => {
+            if (r.startEra > currentEra) return false;
+            if (r.endEra === -1) return r.startEra <= currentEra;
+            return r.startEra <= currentEra && r.endEra >= currentEra;
+          })
+        );
+        drawTerritories(ctx, activeTerritories, currentEra, W, H, cam.x, cam.y, cam.zoom);
+      }
 
       // Segmentum boundaries
       ctx.save();
-      ctx.globalAlpha = 0.18;
+      ctx.globalAlpha = 0.15;
       ctx.setLineDash([6, 5]);
       segmentumBoundaries.forEach(seg => {
-        const c = w2s(seg.centerX, seg.centerY, cam, W, H);
-        const rx = seg.radiusX * W * cam.zoom;
-        const ry = seg.radiusY * H * cam.zoom;
+        // Draw ellipse boundary with perspective
+        const numPoints = 48;
         ctx.strokeStyle = "#3a6a3a";
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.ellipse(c.x, c.y, rx, ry, 0, 0, Math.PI * 2);
+        for (let i = 0; i <= numPoints; i++) {
+          const angle = (i / numPoints) * Math.PI * 2;
+          const fx = seg.centerX + Math.cos(angle) * seg.radiusX;
+          const fy = seg.centerY + Math.sin(angle) * seg.radiusY;
+          const pt = w2s(fx, fy, cam, W, H);
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.closePath();
         ctx.stroke();
+        
+        // Segmentum label
+        const labelPos = w2s(seg.centerX, seg.centerY - seg.radiusY - 0.02, cam, W, H);
         ctx.fillStyle = "#3a6a3a";
         ctx.font = `${Math.max(8, 10 * cam.zoom)}px 'Cinzel', serif`;
         ctx.textAlign = "center";
         ctx.globalAlpha = 0.3;
-        ctx.fillText(seg.name, c.x, c.y - ry - 6);
-        ctx.globalAlpha = 0.18;
+        ctx.fillText(seg.name, labelPos.x, labelPos.y);
+        ctx.globalAlpha = 0.15;
       });
       ctx.setLineDash([]);
       ctx.restore();
+
+      // Region name labels
+      if (regionDataRef.current) {
+        drawRegionLabels(ctx, regionDataRef.current.regions, currentEra, W, H, cam.x, cam.y, cam.zoom);
+      }
 
       // Great Rift (era 12+)
       if (currentEra >= 12) {
         renderGreatRift(ctx, W, H, cam.x, cam.y, cam.zoom, timeRef.current);
       }
 
-      // Active presences
+      // Active presences for this era
       const activePresences = getActivePresences(currentEra);
 
       // Draw planets
@@ -208,12 +377,14 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
           ctx.font = `${isSel || isHov ? 'bold ' : ''}${Math.max(7, 9 * cam.zoom)}px 'Cinzel', serif`;
           ctx.textAlign = "center";
           ctx.globalAlpha = isSel || isHov ? 1 : Math.min(0.75, cam.zoom * 0.5);
+          ctx.shadowColor = "rgba(0,0,0,0.8)";
+          ctx.shadowBlur = 3;
           ctx.fillText(planet.name, pos.x, pos.y + baseR + 11);
           ctx.restore();
         }
       });
 
-      // Faction emblems
+      // Faction emblems (era-specific) - only show factions that are present at this era
       activePresences.forEach((pr: FactionPresence) => {
         const fac = getFactionById(pr.factionId);
         const pla = getPlanetById(pr.planetId);
@@ -269,6 +440,8 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
         ctx.fillStyle = era.color;
         ctx.font = "bold 12px 'Cinzel', serif";
         ctx.globalAlpha = 0.45;
+        ctx.shadowColor = "rgba(0,0,0,0.8)";
+        ctx.shadowBlur = 3;
         ctx.fillText(`${era.name}  ·  ${era.year}`, 12, 22);
         ctx.restore();
       }
@@ -366,18 +539,60 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="w-full h-full touch-none"
-      style={{ display: "block", cursor: "grab" }}
-      onMouseDown={handleMouseDown}
-      onMouseMove={handleMouseMove}
-      onMouseUp={handleMouseUp}
-      onMouseLeave={() => { setIsDragging(false); setHoveredPlanet(null); }}
-      onWheel={handleWheel}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={() => { setIsDragging(false); touchRef.current = null; }}
-    />
+    <div className="relative w-full h-full">
+      <canvas
+        ref={canvasRef}
+        className="w-full h-full touch-none"
+        style={{ display: "block", cursor: "grab" }}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={() => { setIsDragging(false); setHoveredPlanet(null); }}
+        onWheel={handleWheel}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={() => { setIsDragging(false); touchRef.current = null; }}
+      />
+      
+      {/* Zoom controls - simple +/- buttons */}
+      <div className="absolute bottom-3 right-3 flex flex-col gap-1.5 z-10">
+        <button
+          onClick={handleZoomIn}
+          className="w-8 h-8 flex items-center justify-center rounded transition-all hover:bg-white/10"
+          style={{
+            background: "rgba(12,14,20,0.85)",
+            border: "1px solid rgba(212,168,67,0.15)",
+            color: "#888",
+          }}
+          data-testid="zoom-in"
+        >
+          <ZoomIn size={14} />
+        </button>
+        <button
+          onClick={handleZoomOut}
+          className="w-8 h-8 flex items-center justify-center rounded transition-all hover:bg-white/10"
+          style={{
+            background: "rgba(12,14,20,0.85)",
+            border: "1px solid rgba(212,168,67,0.15)",
+            color: "#888",
+          }}
+          data-testid="zoom-out"
+        >
+          <ZoomOut size={14} />
+        </button>
+        <button
+          onClick={handleZoomReset}
+          className="w-8 h-8 flex items-center justify-center rounded transition-all hover:bg-white/10"
+          style={{
+            background: "rgba(12,14,20,0.85)",
+            border: "1px solid rgba(212,168,67,0.15)",
+            color: "#666",
+          }}
+          data-testid="zoom-reset"
+        >
+          <RotateCcw size={12} />
+        </button>
+      </div>
+    </div>
   );
 }
