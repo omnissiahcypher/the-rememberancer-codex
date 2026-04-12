@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { X, ChevronRight, ChevronDown, Search, Shield, Sword, Target, Users, MapPin, Star, AlertTriangle } from "lucide-react";
+import FactionEmblem from "./FactionEmblemReact";
 
 // Types for sub-faction data
 export interface Personnel {
@@ -162,7 +163,9 @@ function SubFactionCard({ sf, isExpanded, onToggle }: { sf: SubFaction; isExpand
         className="w-full flex items-center gap-3 px-3 py-2.5 text-left hover:bg-[#ffffff05] transition-colors"
         onClick={onToggle}
       >
-        <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: sf.color, boxShadow: `0 0 6px ${sf.color}40` }} />
+        <div className="w-5 h-5 flex-shrink-0 flex items-center justify-center">
+          <FactionEmblem factionId={sf.parentFaction} size={18} color={sf.color} />
+        </div>
         <div className="flex-1 min-w-0">
           <div className="text-[12px] font-semibold truncate" style={{ color: sf.color, fontFamily: "'Cinzel', serif" }}>
             {sf.legionNumber ? `${sf.legionNumber} - ` : ""}{sf.name}
@@ -335,7 +338,10 @@ export default function SubFactionPanel({ isOpen, onClose, subFactions }: SubFac
             }}
             data-testid={`tab-${fg.id}`}
           >
-            {fg.name}
+            <span className="inline-flex items-center gap-1">
+              <FactionEmblem factionId={fg.id} size={12} color={selectedGroup === fg.id ? fg.color : "#555"} />
+              {fg.name}
+            </span>
           </button>
         ))}
       </div>

@@ -8,6 +8,7 @@ import {
   type CharacterRelationship,
 } from "../data/characterLibrary";
 import { getPublicImageUrl } from "../lib/imageUtils";
+import FactionEmblem from "./FactionEmblemReact";
 
 const factionColors: Record<string, string> = {
   imperium: "#d4a843",
@@ -171,10 +172,7 @@ export default function CharacterLibrary({ isOpen, onClose }: CharacterLibraryPr
                 className="w-full h-20 flex items-center justify-center"
                 style={{ background: `linear-gradient(135deg, ${color}15 0%, transparent 100%)` }}
               >
-                {(() => {
-                  const Icon = categoryIcons[selectedCharacter.category] || User;
-                  return <Icon size={32} color={color} style={{ opacity: 0.3 }} />;
-                })()}
+                <FactionEmblem factionId={selectedCharacter.factionId} size={40} color={color} className="opacity-40" />
               </div>
             )}
 
@@ -182,10 +180,7 @@ export default function CharacterLibrary({ isOpen, onClose }: CharacterLibraryPr
               {/* Character Name + Title */}
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  {(() => {
-                    const Icon = categoryIcons[selectedCharacter.category] || User;
-                    return <Icon size={18} color={color} />;
-                  })()}
+                  <FactionEmblem factionId={selectedCharacter.factionId} size={22} color={color} />
                   <h3
                     className="text-lg font-bold"
                     style={{ color, fontFamily: "'Cinzel', serif" }}
@@ -356,7 +351,7 @@ export default function CharacterLibrary({ isOpen, onClose }: CharacterLibraryPr
                   <button
                     key={fid}
                     onClick={() => { setSelectedFaction(active ? null : fid); setSelectedCategory(null); }}
-                    className="text-[10px] px-2.5 py-1 rounded-full whitespace-nowrap transition-colors"
+                    className="text-[10px] px-2.5 py-1 rounded-full whitespace-nowrap transition-colors inline-flex items-center gap-1"
                     style={{
                       background: active ? clr + "20" : "transparent",
                       color: active ? clr : "#666",
@@ -364,6 +359,7 @@ export default function CharacterLibrary({ isOpen, onClose }: CharacterLibraryPr
                     }}
                     data-testid={`filter-faction-${fid}`}
                   >
+                    <FactionEmblem factionId={fid} size={12} color={active ? clr : "#666"} />
                     {factionDisplayNames[fid]?.split(" ")[0] || fid} ({count})
                   </button>
                 );
@@ -445,10 +441,7 @@ export default function CharacterLibrary({ isOpen, onClose }: CharacterLibraryPr
                                 className="w-9 h-9 rounded-full flex-shrink-0 flex items-center justify-center border border-white/10"
                                 style={{ background: charColor + "10" }}
                               >
-                                {(() => {
-                                  const Icon = categoryIcons[char.category] || User;
-                                  return <Icon size={14} color={charColor} style={{ opacity: 0.5 }} />;
-                                })()}
+                                <FactionEmblem factionId={char.factionId} size={18} color={charColor} className="opacity-60" />
                               </div>
                             )}
                             <div className="min-w-0 flex-1">
