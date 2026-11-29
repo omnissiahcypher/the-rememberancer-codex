@@ -27,12 +27,47 @@ interface GalaxyMapProps {
   onPlanetSelect: (planet: Planet | null) => void;
   selectedPlanet: Planet | null;
   onOpenSubFactions: () => void;
+  /** Battle markers drawn on the existing galaxy. Omit to keep the original map. */
+  battleMarkers?: MapMarker[];
+  campaignArcs?: MapArc[];
+  onMarkerSelect?: (id: string) => void;
+  /** Default true. Battles view hides planets so markers stay readable. */
+  showPlanets?: boolean;
+  showFactionEmblems?: boolean;
+  /** undefined keeps the built-in era label; null hides it; a string replaces it. */
+  eraLabelOverride?: string | null;
+  /** Recenters the camera when token changes. */
+  focusRequest?: { x: number; y: number; token: number } | null;
 }
 
 interface Camera {
   x: number;
   y: number;
   zoom: number;
+}
+
+export interface MapMarker {
+  id: string;
+  x: number;
+  y: number;
+  color: string;
+  /** Relative size, typically 1–5. */
+  size: number;
+  label?: string;
+  pulse?: boolean;
+  selected?: boolean;
+  badge?: string;
+}
+
+export interface MapArc {
+  id: string;
+  color: string;
+  points: { x: number; y: number }[];
+  label?: string;
+}
+
+export function markerScreenRadius(size: number, zoom: number) {
+  return (2.5 + size * 1.7) * Math.max(0.7, zoom * 0.8);
 }
 
 function drawPlanet3D(
@@ -236,7 +271,19 @@ function drawRegionLabels(
   });
 }
 
-export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, onOpenSubFactions }: GalaxyMapProps) {
+export default function GalaxyMap({
+  currentEra,
+  onPlanetSelect,
+  selectedPlanet,
+  onOpenSubFactions: _onOpenSubFactions,
+  battleMarkers,
+  campaignArcs,
+  onMarkerSelect,
+  showPlanets = true,
+  showFactionEmblems = true,
+  eraLabelOverride,
+  focusRequest,
+}: GalaxyMapProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [camera, setCamera] = useState<Camera>({ x: 0, y: 0, zoom: 1 });
   const [hoveredPlanet, setHoveredPlanet] = useState<Planet | null>(null);
@@ -250,6 +297,23 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
     regions: Array<{ name: string; x: number; y: number; fontSize: number; color: string; showInEras: number[] }>;
     territories: Array<{ factionId: string; eraRanges: { startEra: number; endEra: number }[]; points: { x: number; y: number }[]; opacity: number }>;
   } | null>(null);
+  const overlayRef = useRef({
+    markers: [] as MapMarker[],
+    arcs: [] as MapArc[],
+    showPlanets: true,
+    showEmblems: true,
+    eraLabelOverride: undefined as string | null | undefined,
+  });
+  overlayRef.current = {
+    markers: battleMarkers ?? [],
+    arcs: campaignArcs ?? [],
+    showPlanets,
+    showEmblems: showFactionEmblems,
+    eraLabelOverride,
+  };
+  const hoverMarkerRef = useRef<string | null>(null);
+  const onMarkerSelectRef = useRef(onMarkerSelect);
+  onMarkerSelectRef.current = onMarkerSelect;
 
   // Load region data
   useEffect(() => {
@@ -358,9 +422,10 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
 
       // Active presences for this era
       const activePresences = getActivePresences(currentEra);
+      const overlay = overlayRef.current;
 
       // Draw planets
-      planets.forEach(planet => {
+      if (overlay.showPlanets) planets.forEach(planet => {
         const pos = w2s(planet.x, planet.y, cam, W, H);
         const baseR = (4 + planet.size * 4) * Math.max(0.6, cam.zoom * 0.8);
         const isSel = selectedPlanet?.id === planet.id;
@@ -385,7 +450,7 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
       });
 
       // Faction emblems (era-specific) - only show factions that are present at this era
-      activePresences.forEach((pr: FactionPresence) => {
+      if (overlay.showEmblems) activePresences.forEach((pr: FactionPresence) => {
         const fac = getFactionById(pr.factionId);
         const pla = getPlanetById(pr.planetId);
         if (!fac || !pla) return;
@@ -403,8 +468,120 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
         drawFactionEmblem(ctx, fac.id, ex, ey, es, fac.color, alpha);
       });
 
+      // Campaign arcs, under the markers
+      overlay.arcs.forEach(arc => {
+        if (arc.points.length < 2) return;
+        const screen = arc.points.map(p => w2s(p.x, p.y, cam, W, H));
+        ctx.save();
+        ctx.strokeStyle = arc.color;
+        ctx.lineWidth = Math.max(1.25, 1.6 * Math.min(cam.zoom, 1.4));
+        ctx.globalAlpha = 0.82;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.setLineDash([8, 6]);
+        ctx.lineDashOffset = -(timeRef.current * 0.35);
+        ctx.beginPath();
+        ctx.moveTo(screen[0].x, screen[0].y);
+        for (let i = 0; i < screen.length - 1; i++) {
+          const a = screen[i];
+          const b = screen[i + 1];
+          const mx = (a.x + b.x) / 2;
+          const my = (a.y + b.y) / 2;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const bend = Math.min(36, len * 0.18);
+          ctx.quadraticCurveTo(mx + (-dy / len) * bend, my + (dx / len) * bend, b.x, b.y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const tail = screen[screen.length - 2];
+        const head = screen[screen.length - 1];
+        const ang = Math.atan2(head.y - tail.y, head.x - tail.x);
+        ctx.fillStyle = arc.color;
+        ctx.beginPath();
+        ctx.moveTo(head.x, head.y);
+        ctx.lineTo(head.x - Math.cos(ang - 0.45) * 11, head.y - Math.sin(ang - 0.45) * 11);
+        ctx.lineTo(head.x - Math.cos(ang + 0.45) * 11, head.y - Math.sin(ang + 0.45) * 11);
+        ctx.closePath();
+        ctx.fill();
+        if (arc.label) {
+          const mid = screen[Math.floor(screen.length / 2)];
+          ctx.globalAlpha = 0.9;
+          ctx.font = `${Math.max(9, 11 * Math.min(cam.zoom, 1.3))}px 'Cinzel', serif`;
+          ctx.textAlign = "center";
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "rgba(6,7,12,0.85)";
+          ctx.strokeText(arc.label, mid.x, mid.y - 10);
+          ctx.fillText(arc.label, mid.x, mid.y - 10);
+        }
+        ctx.restore();
+      });
+
+      const hoveredMarkerId = hoverMarkerRef.current;
+      overlay.markers.forEach(marker => {
+        const pos = w2s(marker.x, marker.y, cam, W, H);
+        if (pos.x < -40 || pos.x > W + 40 || pos.y < -40 || pos.y > H + 40) return;
+        const radius = markerScreenRadius(marker.size, cam.zoom);
+        const hovered = hoveredMarkerId === marker.id;
+        const selected = !!marker.selected;
+        ctx.save();
+        if (marker.pulse || selected) {
+          const pulse = radius + 6 + ((timeRef.current * 0.15) % 16);
+          ctx.globalAlpha = marker.pulse ? 0.35 : 0.2;
+          ctx.strokeStyle = marker.color;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, pulse, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        const glow = ctx.createRadialGradient(pos.x, pos.y, radius * 0.2, pos.x, pos.y, radius * 2.4);
+        glow.addColorStop(0, marker.color + "aa");
+        glow.addColorStop(1, marker.color + "00");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, radius * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = marker.color;
+        ctx.globalAlpha = hovered || selected ? 1 : 0.92;
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(6,7,12,0.55)";
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, Math.max(1.5, radius * 0.38), 0, Math.PI * 2);
+        ctx.fill();
+        if (selected || hovered) {
+          ctx.strokeStyle = "#d4a843";
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, radius + 5, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        if (marker.badge && (selected || hovered || cam.zoom > 1.15)) {
+          ctx.fillStyle = "#f4efe2";
+          ctx.font = `bold ${Math.max(8, radius)}px 'Cinzel', serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(marker.badge, pos.x, pos.y);
+          ctx.textBaseline = "alphabetic";
+        }
+        const showLabel = marker.label && (selected || hovered || marker.pulse || cam.zoom >= 2.2);
+        if (showLabel && marker.label) {
+          ctx.fillStyle = selected || hovered ? "#f4efe2" : "#c8c2b4";
+          ctx.font = `${selected || hovered ? "bold " : ""}${Math.max(8, 10 * Math.min(cam.zoom, 1.3))}px 'Cinzel', serif`;
+          ctx.textAlign = "center";
+          ctx.shadowColor = "rgba(0,0,0,0.9)";
+          ctx.shadowBlur = 4;
+          ctx.fillText(marker.label, pos.x, pos.y + radius + 12);
+        }
+        ctx.restore();
+      });
+
       // Tooltip
-      if (hoveredPlanet && !isDragging) {
+      if (overlay.showPlanets && hoveredPlanet && !isDragging) {
         const pos = w2s(hoveredPlanet.x, hoveredPlanet.y, cam, W, H);
         const pFacs = activePresences.filter(p => p.planetId === hoveredPlanet.id).map(p => {
           const f = getFactionById(p.factionId);
@@ -435,14 +612,17 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
 
       // Era label
       const era = eras[currentEra];
-      if (era) {
+      const eraLabel = overlay.eraLabelOverride === null
+        ? null
+        : overlay.eraLabelOverride ?? (era ? `${era.name}  ·  ${era.year}` : null);
+      if (eraLabel) {
         ctx.save();
-        ctx.fillStyle = era.color;
+        ctx.fillStyle = era?.color ?? "#d4a843";
         ctx.font = "bold 12px 'Cinzel', serif";
         ctx.globalAlpha = 0.45;
         ctx.shadowColor = "rgba(0,0,0,0.8)";
         ctx.shadowBlur = 3;
-        ctx.fillText(`${era.name}  ·  ${era.year}`, 12, 22);
+        ctx.fillText(eraLabel, 12, 22);
         ctx.restore();
       }
 
@@ -494,6 +674,25 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
 
     const W = rect.width;
     const H = rect.height;
+    const markers = overlayRef.current.markers;
+    let markerHit: string | null = null;
+    for (let i = markers.length - 1; i >= 0; i--) {
+      const m = markers[i];
+      const pos = w2s(m.x, m.y, camera, W, H);
+      const r = Math.max(14, markerScreenRadius(m.size, camera.zoom) + 4);
+      if (Math.hypot(mx - pos.x, my - pos.y) < r) { markerHit = m.id; break; }
+    }
+    hoverMarkerRef.current = markerHit;
+    if (markerHit) {
+      if (hoveredPlanet) setHoveredPlanet(null);
+      canvas.style.cursor = "pointer";
+      return;
+    }
+    if (!overlayRef.current.showPlanets) {
+      if (hoveredPlanet) setHoveredPlanet(null);
+      canvas.style.cursor = "grab";
+      return;
+    }
     let found: Planet | null = null;
     for (const p of planets) {
       const pos = w2s(p.x, p.y, camera, W, H);
@@ -502,18 +701,67 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
     }
     setHoveredPlanet(found);
     canvas.style.cursor = found ? "pointer" : "grab";
-  }, [isDragging, dragStart, cameraStart, camera, w2s]);
+  }, [isDragging, dragStart, cameraStart, camera, w2s, hoveredPlanet]);
 
   const handleMouseUp = useCallback((e: React.MouseEvent) => {
     const wasDrag = isDragging && (Math.abs(e.clientX - dragStart.x) > 5 || Math.abs(e.clientY - dragStart.y) > 5);
     setIsDragging(false);
-    if (!wasDrag && hoveredPlanet) onPlanetSelect(hoveredPlanet);
+    if (wasDrag) return;
+    const markerId = hoverMarkerRef.current;
+    if (markerId && onMarkerSelectRef.current) {
+      onMarkerSelectRef.current(markerId);
+      return;
+    }
+    if (hoveredPlanet && overlayRef.current.showPlanets) onPlanetSelect(hoveredPlanet);
   }, [isDragging, dragStart, hoveredPlanet, onPlanetSelect]);
 
   const handleWheel = useCallback((e: React.WheelEvent) => {
     e.preventDefault();
     setCamera(prev => ({ ...prev, zoom: Math.max(0.3, Math.min(8, prev.zoom * (e.deltaY > 0 ? 0.92 : 1.08))) }));
   }, []);
+
+  const handleTouchEnd = useCallback((e: React.TouchEvent) => {
+    const start = touchRef.current;
+    setIsDragging(false);
+    touchRef.current = null;
+    if (!start || start.dist) return;
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    if (Math.hypot(touch.clientX - start.x, touch.clientY - start.y) > 10) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const mx = touch.clientX - rect.left;
+    const my = touch.clientY - rect.top;
+    const markers = overlayRef.current.markers;
+    for (let i = markers.length - 1; i >= 0; i--) {
+      const m = markers[i];
+      const pos = w2s(m.x, m.y, camera, rect.width, rect.height);
+      const r = Math.max(16, markerScreenRadius(m.size, camera.zoom) + 6);
+      if (Math.hypot(mx - pos.x, my - pos.y) < r) {
+        onMarkerSelectRef.current?.(m.id);
+        return;
+      }
+    }
+  }, [camera, w2s]);
+
+  useEffect(() => {
+    if (!focusRequest) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 20 || rect.height < 20) return;
+    const cosT = Math.cos(0.48);
+    const perspX = focusRequest.x;
+    const perspY = 0.5 + (focusRequest.y - 0.5) * cosT;
+    const narrow = rect.width < 700;
+    const targetZoom = narrow ? 1.2 : 1.55;
+    setCamera(prev => ({
+      x: perspX * rect.width - rect.width / 2,
+      y: perspY * rect.height - rect.height / 2,
+      zoom: Math.min(narrow ? 1.8 : 2.8, Math.max(prev.zoom, targetZoom)),
+    }));
+  }, [focusRequest?.token]);
 
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     if (e.touches.length === 1) {
@@ -547,11 +795,12 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
-        onMouseLeave={() => { setIsDragging(false); setHoveredPlanet(null); }}
+        onMouseLeave={() => { setIsDragging(false); setHoveredPlanet(null); hoverMarkerRef.current = null; }}
         onWheel={handleWheel}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
-        onTouchEnd={() => { setIsDragging(false); touchRef.current = null; }}
+        onTouchEnd={handleTouchEnd}
+        data-testid="galaxy-canvas"
       />
       
       {/* Zoom controls - simple +/- buttons */}
@@ -564,7 +813,7 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
             border: "1px solid rgba(212,168,67,0.15)",
             color: "#888",
           }}
-          data-testid="zoom-in"
+          data-testid="galaxy-zoom-in"
         >
           <ZoomIn size={14} />
         </button>
@@ -576,7 +825,7 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
             border: "1px solid rgba(212,168,67,0.15)",
             color: "#888",
           }}
-          data-testid="zoom-out"
+          data-testid="galaxy-zoom-out"
         >
           <ZoomOut size={14} />
         </button>
@@ -588,7 +837,7 @@ export default function GalaxyMap({ currentEra, onPlanetSelect, selectedPlanet, 
             border: "1px solid rgba(212,168,67,0.15)",
             color: "#666",
           }}
-          data-testid="zoom-reset"
+          data-testid="galaxy-zoom-reset"
         >
           <RotateCcw size={12} />
         </button>

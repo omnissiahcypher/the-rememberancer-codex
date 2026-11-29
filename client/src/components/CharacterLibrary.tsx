@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { X, Search, ChevronRight, ChevronLeft, Swords, Crown, Shield, Eye, Skull, Sparkles, User, Users, BookOpen } from "lucide-react";
 import {
   characterLibrary,
@@ -73,9 +73,11 @@ const statusColors: Record<string, string> = {
 interface CharacterLibraryProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Opens this dossier when the panel is shown, for example from a battle card. */
+  initialCharacterId?: string | null;
 }
 
-export default function CharacterLibrary({ isOpen, onClose }: CharacterLibraryProps) {
+export default function CharacterLibrary({ isOpen, onClose, initialCharacterId }: CharacterLibraryProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFaction, setSelectedFaction] = useState<string | null>(null);
   const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
@@ -83,6 +85,12 @@ export default function CharacterLibrary({ isOpen, onClose }: CharacterLibraryPr
   const [imgError, setImgError] = useState<Record<string, boolean>>({});
 
   const factionOrder = ["imperium", "chaos", "orks", "eldar", "tau", "necrons", "tyranids", "dark_eldar", "votann", "mechanicus", "dark_mechanicum"];
+
+  useEffect(() => {
+    if (!isOpen || !initialCharacterId) return;
+    const match = characterLibrary.find((c) => c.id === initialCharacterId);
+    if (match) setSelectedCharacter(match);
+  }, [isOpen, initialCharacterId]);
 
   const filteredCharacters = useMemo(() => {
     let chars = searchQuery ? searchCharacters(searchQuery) : characterLibrary;

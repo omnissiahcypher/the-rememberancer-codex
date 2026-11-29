@@ -230,9 +230,12 @@ interface EraMapProps {
   onOpenSubFactions: () => void;
   onOpenCharacterLibrary?: () => void;
   onOpenGallery?: () => void;
+  onOpenBattles?: () => void;
+  /** Ignore era hotkeys while another panel is open. */
+  suspendKeys?: boolean;
 }
 
-export default function EraMap({ onOpenSubFactions, onOpenCharacterLibrary, onOpenGallery }: EraMapProps) {
+export default function EraMap({ onOpenSubFactions, onOpenCharacterLibrary, onOpenGallery, onOpenBattles, suspendKeys }: EraMapProps) {
   const [currentEraIndex, setCurrentEraIndex] = useState(5);
   const [selectedEvent, setSelectedEvent] = useState<StoryEvent | null>(null);
   const [hoveredEvent, setHoveredEvent] = useState<string | null>(null);
@@ -289,6 +292,7 @@ export default function EraMap({ onOpenSubFactions, onOpenCharacterLibrary, onOp
   const handlePointerUp = useCallback(() => { setIsPanning(false); }, []);
 
   useEffect(() => {
+    if (suspendKeys) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") goToEra(currentEraIndex - 1);
       else if (e.key === "ArrowRight") goToEra(currentEraIndex + 1);
@@ -298,7 +302,7 @@ export default function EraMap({ onOpenSubFactions, onOpenCharacterLibrary, onOp
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [currentEraIndex, goToEra, zoomIn, zoomOut]);
+  }, [suspendKeys, currentEraIndex, goToEra, zoomIn, zoomOut]);
 
   useEffect(() => {
     setZoomLevel(1);
@@ -448,6 +452,16 @@ export default function EraMap({ onOpenSubFactions, onOpenCharacterLibrary, onOp
 
         {/* ── Left Side Floating Buttons ── */}
         <div className="absolute left-3 top-1/2 -translate-y-1/2 flex flex-col gap-2 z-10">
+          {onOpenBattles && (
+            <button
+              onClick={onOpenBattles}
+              className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-lg bg-black/70 backdrop-blur-sm border border-[#d4a843]/30 hover:bg-white/10 hover:border-[#d4a843]/50 transition-all group"
+              data-testid="open-battles"
+              title="Battles & Campaigns"
+            >
+              <Swords size={18} className="text-[#d4a843] group-hover:text-[#e8c050] transition-colors" />
+            </button>
+          )}
           {onOpenCharacterLibrary && (
             <button
               onClick={onOpenCharacterLibrary}

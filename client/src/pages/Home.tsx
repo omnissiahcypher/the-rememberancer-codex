@@ -3,11 +3,14 @@ import EraMap from "../components/EraMap";
 import SubFactionPanel, { type SubFaction } from "../components/SubFactionPanel";
 import CharacterLibrary from "../components/CharacterLibrary";
 import ArtGallery from "../components/ArtGallery";
+import BattlesCampaigns from "../components/BattlesCampaigns";
 
 export default function Home() {
   const [showSubFactions, setShowSubFactions] = useState(false);
   const [showCharacterLibrary, setShowCharacterLibrary] = useState(false);
   const [showGallery, setShowGallery] = useState(false);
+  const [showBattles, setShowBattles] = useState(false);
+  const [characterFocus, setCharacterFocus] = useState<string | null>(null);
   const [subFactions, setSubFactions] = useState<SubFaction[]>([]);
 
   // Load sub-faction data
@@ -23,6 +26,8 @@ export default function Home() {
         onOpenSubFactions={() => setShowSubFactions(true)}
         onOpenCharacterLibrary={() => setShowCharacterLibrary(true)}
         onOpenGallery={() => setShowGallery(true)}
+        onOpenBattles={() => setShowBattles(true)}
+        suspendKeys={showBattles || showCharacterLibrary || showGallery || showSubFactions}
       />
 
       {/* Sub-Faction Panel */}
@@ -35,7 +40,14 @@ export default function Home() {
       {/* Character Library */}
       <CharacterLibrary
         isOpen={showCharacterLibrary}
-        onClose={() => setShowCharacterLibrary(false)}
+        initialCharacterId={characterFocus}
+        onClose={() => { setShowCharacterLibrary(false); setCharacterFocus(null); }}
+      />
+
+      <BattlesCampaigns
+        isOpen={showBattles}
+        onClose={() => setShowBattles(false)}
+        onOpenCharacter={(id) => { setCharacterFocus(id); setShowCharacterLibrary(true); }}
       />
 
       {/* Art Gallery — The Louvre */}
