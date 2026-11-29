@@ -207,7 +207,7 @@ export default function BattlesCampaigns({ isOpen, onClose, onOpenCharacter }: B
 
   return (
     <div
-      className="fixed inset-0 z-40 flex flex-col"
+      className="relative z-40 flex h-full w-full flex-col"
       style={{ background: "#06070c" }}
       data-testid="battles-panel"
     >
@@ -229,11 +229,12 @@ export default function BattlesCampaigns({ isOpen, onClose, onOpenCharacter }: B
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 hover:bg-white/10 rounded"
+            className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded hover:bg-white/10"
             data-testid="close-battles"
-            title="Close"
+            title="Codex home"
+            aria-label="Back to Codex home"
           >
-            <X size={16} color="#888" />
+            <X size={18} color="#d4a843" />
           </button>
         </div>
 
@@ -245,6 +246,8 @@ export default function BattlesCampaigns({ isOpen, onClose, onOpenCharacter }: B
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search battles, commanders, worlds"
               className="w-full bg-black/40 border border-white/10 rounded pl-7 pr-2 py-1.5 text-xs text-gray-200 placeholder:text-gray-600 focus:outline-none focus:border-[#d4a843]/40"
+              id="battles-search-input"
+              name="q"
               data-testid="battles-search"
               aria-label="Search battles"
             />
@@ -254,6 +257,8 @@ export default function BattlesCampaigns({ isOpen, onClose, onOpenCharacter }: B
               value={factionId}
               onChange={(e) => setFactionId(e.target.value)}
               className="bg-black/40 border border-white/10 rounded px-2 py-1.5 text-[11px] text-gray-200"
+              id="faction-filter"
+              name="faction"
               data-testid="faction-filter"
               aria-label="Filter by faction"
             >
@@ -266,6 +271,8 @@ export default function BattlesCampaigns({ isOpen, onClose, onOpenCharacter }: B
               value={campaignId}
               onChange={(e) => setCampaignId(e.target.value)}
               className="bg-black/40 border border-white/10 rounded px-2 py-1.5 text-[11px] text-gray-200 max-w-[220px]"
+              id="campaign-filter"
+              name="campaign"
               data-testid="campaign-filter"
               aria-label="Filter by campaign"
             >
@@ -318,7 +325,7 @@ export default function BattlesCampaigns({ isOpen, onClose, onOpenCharacter }: B
         </div>
       </header>
 
-      <div className="flex-1 min-h-0 flex flex-col lg:flex-row">
+      <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row">
         <div className="relative h-[34vh] sm:h-[42vh] lg:h-auto lg:flex-1 min-h-0">
           <GalaxyMap
             currentEra={playhead ? galaxyEraFor(playhead) : 4}
@@ -353,16 +360,29 @@ export default function BattlesCampaigns({ isOpen, onClose, onOpenCharacter }: B
           </div>
         </div>
 
-        <aside className="flex-1 lg:flex-none lg:w-[380px] min-h-0 flex flex-col border-t lg:border-t-0 lg:border-l border-white/10 bg-[#080a12]">
-          {selected ? (
+        {selected && (
+          <div className="absolute inset-x-0 bottom-0 z-30 max-h-[72%] overflow-y-auto border-t border-[#d4a843]/30 bg-[#080a12] shadow-[0_-16px_40px_rgba(0,0,0,0.65)] lg:hidden">
             <BattleCard
               battle={selected}
               onOpenCharacter={onOpenCharacter}
               onCampaign={(id) => { setCampaignId(id); setEraId(""); }}
               onClose={() => setSelectedId(null)}
             />
+          </div>
+        )}
+
+        <aside className={`${selected ? "hidden lg:flex" : "flex"} min-h-0 w-full flex-1 flex-col border-t border-white/10 bg-[#080a12] lg:w-[380px] lg:flex-none lg:border-l lg:border-t-0`}>
+          {selected ? (
+            <div className="hidden lg:block">
+              <BattleCard
+                battle={selected}
+                onOpenCharacter={onOpenCharacter}
+                onCampaign={(id) => { setCampaignId(id); setEraId(""); }}
+                onClose={() => setSelectedId(null)}
+              />
+            </div>
           ) : (
-            <div className="px-3 py-3 border-b border-white/10 text-[11px] text-gray-500 leading-relaxed">
+            <div className="border-b border-white/10 px-3 py-3 text-[11px] leading-relaxed text-gray-500">
               Select a battle on the map or in the list. Campaigns draw as paths through the battles revealed so far.
             </div>
           )}
@@ -379,7 +399,7 @@ export default function BattlesCampaigns({ isOpen, onClose, onOpenCharacter }: B
                   key={battle.id}
                   type="button"
                   onClick={() => selectBattle(battle)}
-                  className="w-full text-left px-3 py-2 border-b border-white/5 hover:bg-white/5"
+                  className="min-h-11 w-full border-b border-white/5 px-3 py-3 text-left hover:bg-white/5"
                   style={{ background: active ? "rgba(212,168,67,0.08)" : undefined }}
                   data-testid={`battle-item-${battle.id}`}
                 >
@@ -410,7 +430,9 @@ export default function BattlesCampaigns({ isOpen, onClose, onOpenCharacter }: B
             max={Math.max(0, filtered.length - 1)}
             value={safeCursor}
             onChange={(e) => { setCursor(Number(e.target.value)); setPlaying(false); }}
-            className="flex-1 accent-[#d4a843]"
+            className="codex-scrub flex-1"
+            id="battle-scrubber"
+            name="playhead"
             data-testid="battle-scrubber"
             aria-label="Reveal battles in chronological order"
             disabled={filtered.length === 0}
@@ -449,13 +471,13 @@ function BattleCard({
   const era = getEra(battle.eraId);
   const campaign = battle.campaignId ? getCampaignById(battle.campaignId) : undefined;
   return (
-    <article className="border-b border-white/10 px-3 py-3 flex-1 min-h-0 overflow-y-auto lg:flex-none lg:max-h-[52vh]" data-testid="battle-card">
-      <div className="flex items-start justify-between gap-2">
+    <article className="border-b border-white/10 px-3 py-3 lg:max-h-[52vh] lg:overflow-y-auto" data-testid="battle-card">
+      <div className="sticky top-0 z-10 -mx-3 flex items-start justify-between gap-2 bg-[#080a12] px-3 py-1">
         <h3 className="text-sm font-bold leading-snug" style={{ color: era.color, fontFamily: "'Cinzel', serif" }}>
           {battle.name}
         </h3>
-        <button type="button" onClick={onClose} className="p-1 hover:bg-white/10 rounded flex-shrink-0" data-testid="close-battle-card" title="Close card">
-          <X size={12} color="#666" />
+        <button type="button" onClick={onClose} className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded hover:bg-white/10" data-testid="close-battle-card" title="Close card" aria-label="Close battle card">
+          <X size={18} color="#d4a843" />
         </button>
       </div>
       <p className="text-[11px] text-[#d4a843] mt-1">{battle.dateLabel}</p>

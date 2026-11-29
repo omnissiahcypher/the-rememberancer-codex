@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { eraStorylines, type StoryEvent, type EraStoryline } from "../data/eraStorylines";
 import { planets, factions, factionPresences, getActivePresences, type Planet, type FactionPresence } from "../data/galaxyData";
-import { ChevronLeft, ChevronRight, X, Swords, Skull, Flame, Star, Shield, Compass, Bug, Plus, Minus, Users, BookOpen, Palette } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Swords, Skull, Flame, Star, Shield, Compass, Bug, Plus, Minus, Users, BookOpen, Palette, House } from "lucide-react";
 
 // Event type to icon + color mapping
 function getEventStyle(type: StoryEvent["type"]): { icon: typeof Swords; color: string; bg: string } {
@@ -231,11 +231,12 @@ interface EraMapProps {
   onOpenCharacterLibrary?: () => void;
   onOpenGallery?: () => void;
   onOpenBattles?: () => void;
+  onGoHome?: () => void;
   /** Ignore era hotkeys while another panel is open. */
   suspendKeys?: boolean;
 }
 
-export default function EraMap({ onOpenSubFactions, onOpenCharacterLibrary, onOpenGallery, onOpenBattles, suspendKeys }: EraMapProps) {
+export default function EraMap({ onOpenSubFactions, onOpenCharacterLibrary, onOpenGallery, onOpenBattles, onGoHome, suspendKeys }: EraMapProps) {
   const [currentEraIndex, setCurrentEraIndex] = useState(5);
   const [selectedEvent, setSelectedEvent] = useState<StoryEvent | null>(null);
   const [hoveredEvent, setHoveredEvent] = useState<string | null>(null);
@@ -452,6 +453,16 @@ export default function EraMap({ onOpenSubFactions, onOpenCharacterLibrary, onOp
 
         {/* ── Left Side Floating Buttons ── */}
         <div className="absolute left-3 top-1/2 -translate-y-1/2 flex flex-col gap-2 z-10">
+          {onGoHome && (
+            <button
+              onClick={onGoHome}
+              className="w-11 h-11 flex items-center justify-center rounded-lg bg-black/70 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all"
+              data-testid="era-home"
+              title="Codex home"
+            >
+              <House size={18} className="text-[#d4a843]" />
+            </button>
+          )}
           {onOpenBattles && (
             <button
               onClick={onOpenBattles}

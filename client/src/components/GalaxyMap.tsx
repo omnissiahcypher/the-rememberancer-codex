@@ -679,7 +679,7 @@ export default function GalaxyMap({
     for (let i = markers.length - 1; i >= 0; i--) {
       const m = markers[i];
       const pos = w2s(m.x, m.y, camera, W, H);
-      const r = Math.max(14, markerScreenRadius(m.size, camera.zoom) + 4);
+      const r = Math.max(22, markerScreenRadius(m.size, camera.zoom) + 8);
       if (Math.hypot(mx - pos.x, my - pos.y) < r) { markerHit = m.id; break; }
     }
     hoverMarkerRef.current = markerHit;
@@ -737,7 +737,7 @@ export default function GalaxyMap({
     for (let i = markers.length - 1; i >= 0; i--) {
       const m = markers[i];
       const pos = w2s(m.x, m.y, camera, rect.width, rect.height);
-      const r = Math.max(16, markerScreenRadius(m.size, camera.zoom) + 6);
+      const r = Math.max(24, markerScreenRadius(m.size, camera.zoom) + 8);
       if (Math.hypot(mx - pos.x, my - pos.y) < r) {
         onMarkerSelectRef.current?.(m.id);
         return;

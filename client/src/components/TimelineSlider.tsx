@@ -106,7 +106,7 @@ export default function TimelineSlider({
   const trackHeight = compact ? 70 : 85;
 
   return (
-    <div className="relative w-full select-none" style={{ height: compact ? "118px" : "110px" }}>
+    <div className="relative w-full select-none" style={{ height: compact ? "132px" : "110px" }}>
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#08090e] via-[#0c0e14] to-transparent pointer-events-none" />
       
@@ -119,7 +119,7 @@ export default function TimelineSlider({
           <button
             type="button"
             onClick={onTogglePlay}
-            className="w-7 h-7 flex items-center justify-center rounded border border-[#d4a843]/30 bg-black/50 hover:bg-white/10"
+            className="w-11 h-11 flex items-center justify-center rounded border border-[#d4a843]/30 bg-black/50 hover:bg-white/10"
             data-testid="timeline-play"
             title={playing ? "Pause" : "Play"}
           >

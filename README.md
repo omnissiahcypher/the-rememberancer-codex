@@ -2,9 +2,27 @@
 
 A personal Warhammer 40,000 lore atlas: galaxy map, era storylines, character dossiers, and a Battles & Campaigns section. It is a fan project and is not affiliated with Games Workshop.
 
+## Open it
+
+The site lives at **https://omnissiahcypher.github.io/the-rememberancer-codex/**
+
+The repository is public, so GitHub Pages is available on the free plan. Publishing is a GitHub Actions workflow (`.github/workflows/pages.yml`) that runs on every push to `main`.
+
+Pages is currently set to deploy from the `gh-pages` branch. Switch it once, or the workflow will build and then have nowhere to publish:
+
+1. Open the repository on GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+
+The next push to `main` (or a manual run of the **Deploy Codex** workflow) publishes the site. Add it to an iPhone home screen from the Share menu. It opens full screen. After the first visit the atlas, including its pictures, is cached for offline use.
+
+Routes use the URL hash (`#/battles`, `#/map`, and the rest), so a refresh stays on the same section. `404.html` is a copy of the app, which covers a request that never reaches the hash.
+
+The Express server is not part of the published site. The client never calls it: every battle, dossier, and image is bundled or served as a static file. `npm run dev` still starts Express so Vite can run locally. `npm run build` writes the site to `dist/public` and, separately, a server bundle you do not need for Pages.
+
 ## Battles & Campaigns
 
-Open it from the swords button on the left of the galaxy view.
+The home screen opens the atlas in one tap. The era map still has the same swords button.
 
 The section reuses the existing canvas `GalaxyMap` (segmentum backdrop, pan, and zoom) and the existing `TimelineSlider`. Battles are markers colored by era or by outcome and sized by significance. A campaign with two or more revealed battles draws a path through them in campaign order. The scrubber and the era ticks reveal battles in `sortYear` order. Play walks that order; pause stops it. Filters cover faction, era, and campaign, and the search box matches name, world, commander, and source.
 
@@ -83,7 +101,7 @@ A campaign needs at least two battles or the validator complains. A single famou
 ## Scripts
 
 ```bash
-npm run dev     # client and API
+npm run dev     # local preview (Vite, via Express)
 npm run check   # tsc
-npm run build   # production build
+npm run build   # static site in dist/public, plus an unused server bundle
 ```

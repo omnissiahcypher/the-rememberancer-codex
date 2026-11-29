@@ -121,7 +121,7 @@ export default function CharacterLibrary({ isOpen, onClose, initialCharacterId }
   return (
     <div
       className="fixed inset-0 z-50 flex"
-      style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}
+      style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)", paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <div
         className="ml-auto w-full max-w-lg h-full flex flex-col border-l border-white/10"

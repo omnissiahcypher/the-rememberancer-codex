@@ -1,60 +1,76 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useLocation, useParams } from "wouter";
 import EraMap from "../components/EraMap";
 import SubFactionPanel, { type SubFaction } from "../components/SubFactionPanel";
 import CharacterLibrary from "../components/CharacterLibrary";
 import ArtGallery from "../components/ArtGallery";
 import BattlesCampaigns from "../components/BattlesCampaigns";
 
-export default function Home() {
-  const [showSubFactions, setShowSubFactions] = useState(false);
-  const [showCharacterLibrary, setShowCharacterLibrary] = useState(false);
-  const [showGallery, setShowGallery] = useState(false);
-  const [showBattles, setShowBattles] = useState(false);
-  const [characterFocus, setCharacterFocus] = useState<string | null>(null);
-  const [subFactions, setSubFactions] = useState<SubFaction[]>([]);
+const sections = new Set(["battles", "map", "dossiers", "factions", "gallery"]);
 
-  // Load sub-faction data
+export default function CodexSection() {
+  const params = useParams<{ section: string }>();
+  const [, setLocation] = useLocation();
+  const section = params.section ?? "";
+  const [subFactions, setSubFactions] = useState<SubFaction[]>([]);
+  const [characterFocus, setCharacterFocus] = useState<string | null>(null);
+  const [showCharacterLibrary, setShowCharacterLibrary] = useState(false);
+
   useEffect(() => {
+    if (!sections.has(section)) setLocation("/");
+  }, [section, setLocation]);
+
+  useEffect(() => {
+    if (section !== "factions") return;
     import("../data/subFactions").then(mod => {
       setSubFactions(mod.allSubFactions);
     });
-  }, []);
+  }, [section]);
+
+  const goHome = () => setLocation("/");
+
+  if (!sections.has(section)) return null;
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden" style={{ background: "#06070c" }}>
-      <EraMap
-        onOpenSubFactions={() => setShowSubFactions(true)}
-        onOpenCharacterLibrary={() => setShowCharacterLibrary(true)}
-        onOpenGallery={() => setShowGallery(true)}
-        onOpenBattles={() => setShowBattles(true)}
-        suspendKeys={showBattles || showCharacterLibrary || showGallery || showSubFactions}
-      />
+    <div className="codex-screen" style={{ background: "#06070c" }}>
+      {section === "map" && (
+        <EraMap
+          onGoHome={goHome}
+          onOpenBattles={() => setLocation("/battles")}
+          onOpenSubFactions={() => setLocation("/factions")}
+          onOpenCharacterLibrary={() => setLocation("/dossiers")}
+          onOpenGallery={() => setLocation("/gallery")}
+          suspendKeys={false}
+        />
+      )}
 
-      {/* Sub-Faction Panel */}
-      <SubFactionPanel
-        isOpen={showSubFactions}
-        onClose={() => setShowSubFactions(false)}
-        subFactions={subFactions}
-      />
+      {section === "battles" && (
+        <BattlesCampaigns
+          isOpen
+          onClose={goHome}
+          onOpenCharacter={(id) => { setCharacterFocus(id); setShowCharacterLibrary(true); }}
+        />
+      )}
 
-      {/* Character Library */}
-      <CharacterLibrary
-        isOpen={showCharacterLibrary}
-        initialCharacterId={characterFocus}
-        onClose={() => { setShowCharacterLibrary(false); setCharacterFocus(null); }}
-      />
+      {section === "dossiers" && (
+        <CharacterLibrary isOpen onClose={goHome} />
+      )}
 
-      <BattlesCampaigns
-        isOpen={showBattles}
-        onClose={() => setShowBattles(false)}
-        onOpenCharacter={(id) => { setCharacterFocus(id); setShowCharacterLibrary(true); }}
-      />
+      {section === "factions" && (
+        <SubFactionPanel isOpen onClose={goHome} subFactions={subFactions} />
+      )}
 
-      {/* Art Gallery — The Louvre */}
-      <ArtGallery
-        isOpen={showGallery}
-        onClose={() => setShowGallery(false)}
-      />
+      {section === "gallery" && (
+        <ArtGallery isOpen onClose={goHome} />
+      )}
+
+      {section === "battles" && (
+        <CharacterLibrary
+          isOpen={showCharacterLibrary}
+          initialCharacterId={characterFocus}
+          onClose={() => { setShowCharacterLibrary(false); setCharacterFocus(null); }}
+        />
+      )}
     </div>
   );
 }
