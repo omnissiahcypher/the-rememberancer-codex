@@ -37,6 +37,8 @@ export interface Character {
     | 'commissar'
     | 'inquisitor'
     | 'general'
+    | 'hero'
+    | 'warlord'
     | 'other';
 }
 

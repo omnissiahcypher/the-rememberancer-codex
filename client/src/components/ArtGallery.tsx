@@ -50,7 +50,7 @@ export default function ArtGallery({ isOpen, onClose }: ArtGalleryProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex"
-      style={{ background: "rgba(0,0,0,0.85)", backdropFilter: "blur(8px)" }}
+      style={{ background: "rgba(0,0,0,0.85)", backdropFilter: "blur(8px)", paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <div className="w-full h-full flex flex-col">
         {/* ── Header ── */}

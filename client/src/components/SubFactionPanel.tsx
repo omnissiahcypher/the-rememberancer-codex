@@ -292,7 +292,7 @@ export default function SubFactionPanel({ isOpen, onClose, subFactions }: SubFac
 
   return (
     <div
-      className="absolute top-0 right-0 bottom-[110px] w-full sm:w-[380px] z-30 flex flex-col overflow-hidden"
+      className="relative h-full w-full z-30 flex flex-col overflow-hidden"
       style={{
         background: "rgba(8,10,16,0.97)",
         borderLeft: "1px solid rgba(212,168,67,0.12)",
@@ -304,7 +304,7 @@ export default function SubFactionPanel({ isOpen, onClose, subFactions }: SubFac
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-[#ffffff0a]" style={{ background: "linear-gradient(90deg, rgba(212,168,67,0.06) 0%, transparent 100%)" }}>
         <h2 className="text-[13px] font-bold text-[#d4a843]">Sub-Factions & Legions</h2>
-        <button onClick={onClose} className="p-1 rounded hover:bg-white/5" data-testid="close-subfactions">
+        <button onClick={onClose} className="flex h-11 w-11 items-center justify-center rounded hover:bg-white/5" data-testid="close-subfactions" aria-label="Back to Codex home">
           <X size={14} className="text-[#666]" />
         </button>
       </div>
